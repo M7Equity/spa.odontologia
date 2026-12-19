@@ -383,7 +383,7 @@
           </div>
         </div>
 
-        <div id="painel-dossie-odonto" class="bento-dark p-6 sm:p-10 space-y-6">
+        <div id="painel-dossie-odonto" data-modelo="COMPRAR" class="bento-dark p-6 sm:p-10 space-y-6">
           <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div class="space-y-2 max-w-3xl">
               <p class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#10B981]">06 · Fechamento Comercial Adaptado</p>
@@ -400,7 +400,7 @@
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
               <label for="app-cadeiras" class="block font-mono-tech text-xs text-zinc-400">Nº de Cadeiras</label>
-              <select id="app-cadeiras" onchange="atualizarDossieOdonto()" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#09090B] px-3.5 py-2.5 text-sm text-white">
+              <select id="app-cadeiras" onchange="atualizarDossieOdonto()" oninput="atualizarDossieOdonto()" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#09090B] px-3.5 py-2.5 text-sm text-white">
                 <option value="2 a 3 cadeiras">2 a 3 cadeiras</option>
                 <option value="4 a 6 cadeiras" selected>4 a 6 cadeiras</option>
                 <option value="7+ cadeiras / Rede">7+ cadeiras / Rede</option>
@@ -408,7 +408,7 @@
             </div>
             <div>
               <label for="app-faturamento" class="block font-mono-tech text-xs text-zinc-400">Faturamento Atual</label>
-              <select id="app-faturamento" onchange="atualizarDossieOdonto()" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#09090B] px-3.5 py-2.5 text-sm text-white">
+              <select id="app-faturamento" onchange="atualizarDossieOdonto()" oninput="atualizarDossieOdonto()" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#09090B] px-3.5 py-2.5 text-sm text-white">
                 <option value="R$ 60k–150k/mês">R$ 60k–150k/mês</option>
                 <option value="R$ 150k–400k/mês" selected>R$ 150k–400k/mês</option>
                 <option value="R$ 400k+/mês">R$ 400k+/mês</option>
@@ -570,6 +570,7 @@
       const ctaBtn = document.getElementById('btn-cta-comercial');
       const painel = document.getElementById('painel-dossie-odonto');
 
+      if (painel) painel.dataset.modelo = key;
       if (badge) badge.textContent = cfg.badge;
       if (titulo) titulo.textContent = cfg.titulo;
       if (explicacao) explicacao.textContent = cfg.explicacao;
@@ -590,7 +591,9 @@
     }
 
     function montarDossieOdonto() {
-      const cfg = MODELOS[modeloAtivo] || MODELOS.COMPRAR;
+      const painel = document.getElementById('painel-dossie-odonto');
+      const chaveModelo = painel?.dataset.modelo || modeloAtivo;
+      const cfg = MODELOS[chaveModelo] || MODELOS.COMPRAR;
       const cadeiras = document.getElementById('app-cadeiras')?.value || '';
       const fat = document.getElementById('app-faturamento')?.value || '';
       const clinica = document.getElementById('app-clinica')?.value.trim() || 'Não informada';
@@ -612,10 +615,13 @@
     }
 
     function enviarWhatsAppOdonto() {
-      const cfg = MODELOS[modeloAtivo] || MODELOS.COMPRAR;
+      atualizarDossieOdonto();
+      const painel = document.getElementById('painel-dossie-odonto');
+      const chaveModelo = painel?.dataset.modelo || modeloAtivo;
+      const cfg = MODELOS[chaveModelo] || MODELOS.COMPRAR;
       const msg = montarDossieOdonto();
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'synaptica_odonto_apply', session: sessaoOdonto, spec: specAtiva, model: modeloAtivo });
+      window.dataLayer.push({ event: 'synaptica_odonto_apply', session: sessaoOdonto, spec: specAtiva, model: chaveModelo });
       const status = document.getElementById('status-odonto');
       if (status) status.textContent = `Dossiê ${sessaoOdonto} (${cfg.badge}) disparado para o WhatsApp (69) 98108-7781.`;
       window.open(`https://wa.me/${WHATSAPP_ODONTO}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
