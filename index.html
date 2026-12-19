@@ -62,7 +62,7 @@
       overflow-x: hidden;
     }
 
-    section[id] { scroll-margin-top: 78px; }
+    section[id], div[id] { scroll-margin-top: 86px; }
     .font-mono-tech { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
     .bento-dark {
@@ -85,7 +85,12 @@
 
     .mode-card.is-selected {
       border-color: #10B981;
-      box-shadow: inset 0 0 0 1px #10B981;
+      box-shadow: inset 0 0 0 1px #10B981, 0 0 0 1px rgba(16, 185, 129, 0.35);
+    }
+
+    .cta-pulse {
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.75);
+      transition: box-shadow 250ms ease;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -273,8 +278,8 @@
               </div>
             </div>
           </div>
-          <button type="button" onclick="selecionarModelo('INFRA_LAB', true)" class="block w-full rounded-xl bg-[#10B981] px-5 py-3.5 text-center text-sm font-bold text-[#052E16]">
-            Aplicar com Este Cenário
+          <button type="button" onclick="aplicarCenarioERolarCtas()" class="block w-full rounded-xl bg-[#10B981] px-5 py-3.5 text-center text-sm font-bold text-[#052E16]">
+            Aplicar o Cenário
           </button>
         </div>
       </div>
@@ -340,28 +345,48 @@
       </div>
     </section>
 
-    <!-- 6. APLICAÇÃO: COMPRAR, ALUGAR OU INFRA + PARCERIA LAB -->
+    <!-- 6. APLICAÇÃO: 3 PROPOSTAS / CTAs + ENVIO -->
     <section id="aplicacao-parceria" class="bg-[#09090B] py-16 text-white sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-3 mb-6">
-          <button type="button" id="card-COMPRAR" onclick="selecionarModelo('COMPRAR', false)" class="mode-card is-selected bento-dark p-5 text-left">
-            <span class="font-mono-tech text-[11px] text-[#10B981]">01 · COMPRAR</span>
-            <h3 class="mt-1.5 text-lg font-bold text-white">Comprar Infraestrutura</h3>
-            <p class="mt-1 text-xs text-zinc-400">Ativo próprio de captação, triagem 24h e rastreamento.</p>
-          </button>
-          <button type="button" id="card-ALUGAR" onclick="selecionarModelo('ALUGAR', false)" class="mode-card bento-dark p-5 text-left">
-            <span class="font-mono-tech text-[11px] text-[#0EA5E9]">02 · ALUGAR</span>
-            <h3 class="mt-1.5 text-lg font-bold text-white">Alugar Infraestrutura</h3>
-            <p class="mt-1 text-xs text-zinc-400">Entrada ágil preservando caixa, com opção de compra.</p>
-          </button>
-          <button type="button" id="card-INFRA_LAB" onclick="selecionarModelo('INFRA_LAB', false)" class="mode-card bento-dark p-5 text-left">
-            <span class="font-mono-tech text-[11px] text-emerald-300">03 · INFRA + PARCERIA LAB</span>
-            <h3 class="mt-1.5 text-lg font-bold text-white">Captação, Triagem, Conversão + Lab</h3>
-            <p class="mt-1 text-xs text-zinc-400">Operação completa com frente laboratorial integrada (lab próprio da Synaptica).</p>
-          </button>
+        <div id="grid-modelos-cta" class="grid grid-cols-1 gap-4 md:grid-cols-3 mb-6">
+          <div id="card-COMPRAR" class="mode-card is-selected bento-dark p-5 flex flex-col justify-between gap-4">
+            <div>
+              <span class="font-mono-tech text-[11px] text-[#10B981]">01 · COMPRAR</span>
+              <h3 class="mt-1.5 text-lg font-bold text-white">Comprar Infraestrutura</h3>
+              <p class="mt-1 text-xs text-zinc-400">Ativo próprio de captação, triagem 24h e rastreamento.</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="selecionarModelo('COMPRAR', false)" class="flex-1 rounded-lg border border-emerald-500/50 bg-emerald-950/40 px-3 py-2 font-mono-tech text-xs font-bold text-emerald-200">Selecionar</button>
+              <button type="button" onclick="selecionarModelo('COMPRAR', false); enviarWhatsAppOdonto();" class="rounded-lg bg-[#10B981] px-3 py-2 font-mono-tech text-xs font-bold text-[#052E16]">WhatsApp</button>
+            </div>
+          </div>
+
+          <div id="card-ALUGAR" class="mode-card bento-dark p-5 flex flex-col justify-between gap-4">
+            <div>
+              <span class="font-mono-tech text-[11px] text-[#0EA5E9]">02 · ALUGAR</span>
+              <h3 class="mt-1.5 text-lg font-bold text-white">Alugar Infraestrutura</h3>
+              <p class="mt-1 text-xs text-zinc-400">Entrada ágil preservando caixa, com opção de compra.</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="selecionarModelo('ALUGAR', false)" class="flex-1 rounded-lg border border-sky-500/50 bg-sky-950/40 px-3 py-2 font-mono-tech text-xs font-bold text-sky-200">Selecionar</button>
+              <button type="button" onclick="selecionarModelo('ALUGAR', false); enviarWhatsAppOdonto();" class="rounded-lg bg-[#0EA5E9] px-3 py-2 font-mono-tech text-xs font-bold text-slate-950">WhatsApp</button>
+            </div>
+          </div>
+
+          <div id="card-INFRA_LAB" class="mode-card bento-dark p-5 flex flex-col justify-between gap-4">
+            <div>
+              <span class="font-mono-tech text-[11px] text-emerald-300">03 · INFRA + PARCERIA LAB</span>
+              <h3 class="mt-1.5 text-lg font-bold text-white">Captação, Triagem, Conversão + Lab</h3>
+              <p class="mt-1 text-xs text-zinc-400">Operação completa com frente laboratorial integrada (lab próprio da Synaptica).</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="selecionarModelo('INFRA_LAB', false)" class="flex-1 rounded-lg border border-emerald-500/50 bg-emerald-950/40 px-3 py-2 font-mono-tech text-xs font-bold text-emerald-200">Selecionar</button>
+              <button type="button" onclick="selecionarModelo('INFRA_LAB', false); enviarWhatsAppOdonto();" class="rounded-lg bg-[#10B981] px-3 py-2 font-mono-tech text-xs font-bold text-[#052E16]">WhatsApp</button>
+            </div>
+          </div>
         </div>
 
-        <div class="bento-dark p-6 sm:p-10 space-y-6">
+        <div id="painel-dossie-odonto" class="bento-dark p-6 sm:p-10 space-y-6">
           <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#10B981]">06 · Aplicação &amp; Envio</p>
@@ -446,6 +471,14 @@
 
     let specAtiva = 'implantodontia';
     let modeloAtivo = 'COMPRAR';
+    let cenarioAplicado = {
+      verba: 12000,
+      ticket: 18500,
+      comparecimento: 68,
+      lucro: 0,
+      roicPct: 0,
+      casos: 0
+    };
     const sessaoOdonto = 'SYN-' + Math.floor(1000 + Math.random() * 9000);
 
     function calcularRoic() {
@@ -459,12 +492,31 @@
       const lucro = Math.round(receita - verba - labCusto);
       const roicPct = Math.round((lucro / Math.max(1, verba + labCusto)) * 100);
 
+      cenarioAplicado = { verba, ticket, comparecimento: comp, lucro, roicPct, casos };
+
       document.getElementById('roic-verba-lbl').textContent = 'R$ ' + verba.toLocaleString('pt-BR');
       document.getElementById('roic-ticket-lbl').textContent = 'R$ ' + ticket.toLocaleString('pt-BR');
       document.getElementById('roic-comp-lbl').textContent = comp + '%';
       document.getElementById('roic-lucro').textContent = 'R$ ' + lucro.toLocaleString('pt-BR');
       document.getElementById('roic-pct').textContent = roicPct + '%';
       document.getElementById('roic-casos').textContent = String(casos);
+    }
+
+    function aplicarCenarioERolarCtas() {
+      calcularRoic();
+      atualizarDossieOdonto();
+
+      const grid = document.getElementById('grid-modelos-cta');
+      if (grid) {
+        grid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        grid.classList.add('cta-pulse');
+        setTimeout(() => grid.classList.remove('cta-pulse'), 1100);
+      }
+
+      const status = document.getElementById('status-odonto');
+      if (status) {
+        status.textContent = `Cenário ROIC aplicado (Lucro est. R$ ${cenarioAplicado.lucro.toLocaleString('pt-BR')} · ${cenarioAplicado.casos} casos/mês). Escolha uma das 3 CTAs acima.`;
+      }
     }
 
     function selecionarEspecialidade(key) {
@@ -486,6 +538,12 @@
       const badge = document.getElementById('badge-escopo');
       if (badge) badge.textContent = MODELOS[key];
       atualizarDossieOdonto();
+
+      const status = document.getElementById('status-odonto');
+      if (status) {
+        status.textContent = `Modelo selecionado: ${MODELOS[key]} (${sessaoOdonto}).`;
+      }
+
       if (shouldScroll) {
         document.getElementById('aplicacao-parceria')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -502,6 +560,7 @@
         `SYNAPTICA ODONTO · ${sessaoOdonto}`,
         `Modelo: ${MODELOS[modeloAtivo]}`,
         `Clínica: ${clinica} | Cadeiras: ${cadeiras} | Faturamento: ${fat}`,
+        `Cenário ROIC: Verba R$ ${cenarioAplicado.verba} | Ticket R$ ${cenarioAplicado.ticket} | Lucro est. R$ ${cenarioAplicado.lucro}`,
         `Trilha SXO: ${specAtiva} | Origem: ${src}/${cmp}`
       ].join(' | ');
     }
@@ -515,7 +574,8 @@
       const msg = montarDossieOdonto();
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: 'synaptica_odonto_apply', session: sessaoOdonto, spec: specAtiva, model: modeloAtivo });
-      document.getElementById('status-odonto').textContent = `Dossiê ${sessaoOdonto} (${MODELOS[modeloAtivo]}) pronto para o (69) 98108-7781.`;
+      const status = document.getElementById('status-odonto');
+      if (status) status.textContent = `Dossiê ${sessaoOdonto} (${MODELOS[modeloAtivo]}) disparado para o WhatsApp (69) 98108-7781.`;
       window.open(`https://wa.me/${WHATSAPP_ODONTO}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
@@ -530,7 +590,10 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       ['roic-verba', 'roic-ticket', 'roic-comparecimento'].forEach((id) => {
-        document.getElementById(id)?.addEventListener('input', calcularRoic);
+        document.getElementById(id)?.addEventListener('input', () => {
+          calcularRoic();
+          atualizarDossieOdonto();
+        });
       });
       calcularRoic();
       atualizarDossieOdonto();
