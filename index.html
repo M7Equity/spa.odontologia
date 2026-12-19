@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="google-site-verification" content="xhsSU5zTKd5OWUNaeJceHwuq9DgNn9M2KD2dTlWXsYc" />
-  <title>SYNAPTICA // ODONTOLOGIA — Clinical Fintech, ROIC/ROAS &amp; Integração Laboratorial</title>
-  <meta name="description" content="Infraestrutura Clinical Fintech da Synaptica para clínicas odontológicas (implantes, protocolos, lentes de porcelana, orto e pediátrico): SXO, SEO, GEO, AEO, AIO, calculadora de ROIC e rastreamento até o laboratório." />
+  <title>SYNAPTICA // ODONTOLOGIA — Clinical Fintech, ROIC/ROAS &amp; Lab Próprio</title>
+  <meta name="description" content="Infraestrutura Clinical Fintech da Synaptica para clínicas odontológicas: SXO, SEO, GEO, AEO, AIO, calculadora de ROIC e laboratório protético próprio integrado (implantes, protocolos e porcelanas)." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="theme-color" content="#09090B" />
   <link rel="canonical" href="https://spaodontologia.vercel.app/" />
@@ -21,16 +21,16 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Synaptica Clinical Fintech — Infraestrutura de Atribuição & Lab",
+        "name": "Synaptica Clinical Fintech — Infraestrutura de Atribuição & Lab Próprio",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "url": "https://spaodontologia.vercel.app/",
-        "description": "Rastreamento offline (Google/Meta), triagem 24h, calculadora de ROIC e integração de OS laboratorial para implantes, protocolos e lentes de porcelana."
+        "description": "Rastreamento offline (Google/Meta), triagem 24h, calculadora de ROIC e produção laboratorial própria para implantes, protocolos e lentes de porcelana."
       },
       {
         "@type": ["Dentist", "MedicalBusiness", "ProfessionalService"],
         "@id": "https://spaodontologia.vercel.app/#organization",
-        "name": "Synaptica — Infraestrutura & Parceria Laboratorial para Odontologia",
+        "name": "Synaptica — Infraestrutura & Laboratório Próprio para Odontologia",
         "url": "https://spaodontologia.vercel.app/",
         "telephone": "+55-69-98108-7781",
         "address": {
@@ -40,19 +40,6 @@
           "addressCountry": "BR"
         },
         "areaServed": ["Porto Velho", "Rondônia", "Brasil"]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Como medir custo por paciente sentado na cadeira e ROIC em implantes e protocolos?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Conectando gclid, fbclid e código SYN-XXXX da triagem 24h até a conversão na cadeira e a ordem de serviço laboratorial."
-            }
-          }
-        ]
       }
     ]
   }
@@ -110,7 +97,7 @@
         <span class="h-2.5 w-2.5 rounded-full bg-[#10B981]"></span>
         <span class="text-sm font-bold tracking-[0.24em] text-white uppercase">SYNAPTICA</span>
         <span class="hidden sm:inline-block border-l border-white/15 pl-3 font-mono-tech text-xs text-sky-400">
-          ODONTOLOGIA · CLINICAL FINTECH
+          ODONTOLOGIA · LAB PRÓPRIO
         </span>
       </a>
 
@@ -118,11 +105,15 @@
         <a href="#cegueira-dados" class="hover:text-white">Atribuição</a>
         <a href="#calculadora-roic" class="hover:text-emerald-400">ROIC</a>
         <a href="#sxo-especialidades" class="hover:text-sky-400">SXO / GEO / AIO</a>
-        <a href="#clique-peca" class="hover:text-emerald-400">Clique → Lab</a>
-        <a href="#aplicacao-parceria" class="rounded-lg bg-[#10B981] px-4 py-2 font-semibold text-[#052E16]">Aplicar</a>
+        <a href="#clique-peca" class="hover:text-emerald-400">Clique → Lab Próprio</a>
+        <button type="button" onclick="selecionarPacoteCompleto()" class="rounded-lg bg-[#10B981] px-4 py-2 font-semibold text-[#052E16]">
+          Pacote Completo
+        </button>
       </nav>
 
-      <a href="#aplicacao-parceria" class="rounded-lg bg-[#10B981] px-3.5 py-2 text-xs font-semibold text-[#052E16] lg:hidden">Aplicar</a>
+      <button type="button" onclick="selecionarPacoteCompleto()" class="rounded-lg bg-[#10B981] px-3.5 py-2 text-xs font-semibold text-[#052E16] lg:hidden">
+        Pacote Completo
+      </button>
     </div>
   </header>
 
@@ -132,48 +123,50 @@
       <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-7 space-y-6">
           <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-950/40 px-3.5 py-1.5 font-mono-tech text-xs text-emerald-400">
-            <span>SERVER-SIDE TAGGING</span>
+            <span>INFRA + TRIAGEM 24H</span>
             <span class="text-zinc-500">·</span>
-            <span>OFFLINE CONVERSIONS (GOOGLE / META)</span>
+            <span>LABORATÓRIO PROTÉTICO PRÓPRIO</span>
           </div>
 
           <h1 class="text-4xl font-bold tracking-tight text-white sm:text-6xl leading-[1.05]">
-            ROIC auditável na cadeira de <span class="text-[#10B981]">implantes, protocolos e porcelanas.</span>
+            ROIC auditável na cadeira e <span class="text-[#10B981]">laboratório próprio na mesma mesa.</span>
           </h1>
 
           <p class="max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
-            Não é agência de vaidade — é infraestrutura <strong class="text-white">Clinical Fintech</strong> com SXO, SEO, GEO, AEO e AIO para capturar como o paciente pesquisa e provar o retorno até o laboratório.
+            A Synaptica não terceiriza sua produção protética para terceiros: <strong class="text-white">o laboratório também é nosso</strong>. Do clique rastreado (<code class="text-sky-400">gclid</code>/<code class="text-sky-400">fbclid</code>) à execução de implantes, protocolos e porcelanas, tudo roda sob a mesma infraestrutura.
           </p>
 
           <div class="flex flex-wrap gap-3">
-            <a href="#calculadora-roic" class="rounded-lg bg-[#10B981] px-6 py-3.5 text-sm font-bold text-[#052E16]">Calcular ROIC na Cadeira</a>
-            <a href="#clique-peca" class="rounded-lg border border-sky-500/40 bg-sky-950/30 px-6 py-3.5 text-sm font-semibold text-sky-300">Ver Do Clique à Peça Protética</a>
+            <button type="button" onclick="selecionarPacoteCompleto()" class="rounded-lg bg-[#10B981] px-6 py-3.5 text-sm font-bold text-[#052E16]">
+              Quero o Pacote Completo (Infra + Lab)
+            </button>
+            <a href="#calculadora-roic" class="rounded-lg border border-sky-500/40 bg-sky-950/30 px-6 py-3.5 text-sm font-semibold text-sky-300">
+              Calcular ROIC na Cadeira
+            </a>
           </div>
 
-          <!-- Number Tickers -->
           <div class="grid grid-cols-3 gap-3 pt-2 font-mono-tech">
             <div class="bento-dark p-4">
               <div class="text-[11px] text-zinc-400">ROAS AUDITADO</div>
-              <div id="ticker-roas" data-target="8.4" data-suffix="x" class="mt-1 text-2xl font-bold tabular-nums text-[#10B981]">0.0x</div>
+              <div id="ticker-roas" class="mt-1 text-2xl font-bold tabular-nums text-[#10B981]">8.4x</div>
             </div>
             <div class="bento-dark p-4">
               <div class="text-[11px] text-zinc-400">TICKET PROTOCOLO</div>
-              <div id="ticker-ticket" data-target="18500" data-prefix="R$ " class="mt-1 text-2xl font-bold tabular-nums text-white">R$ 0</div>
+              <div id="ticker-ticket" class="mt-1 text-2xl font-bold tabular-nums text-white">R$ 18.500</div>
             </div>
             <div class="bento-dark p-4">
-              <div class="text-[11px] text-zinc-400">ATRIBUIÇÃO</div>
-              <div id="ticker-attr" data-target="100" data-suffix="%" class="mt-1 text-2xl font-bold tabular-nums text-[#0EA5E9]">0%</div>
+              <div class="text-[11px] text-zinc-400">LAB PRÓPRIO</div>
+              <div id="ticker-attr" class="mt-1 text-2xl font-bold tabular-nums text-[#0EA5E9]">100%</div>
             </div>
           </div>
         </div>
 
-        <!-- Pipeline Vivo SVG -->
         <div class="lg:col-span-5 bento-dark p-6 space-y-4">
           <div class="flex items-center justify-between font-mono-tech text-xs">
-            <span class="text-[#0EA5E9]">PIPELINE_VIVO // GCLID &amp; FBCLID</span>
-            <span class="text-[#10B981]">RASTREADO</span>
+            <span class="text-[#0EA5E9]">PIPELINE_VIVO // SYNAPTICA LAB</span>
+            <span class="text-[#10B981]">VERTICAL INTEGRADA</span>
           </div>
-          <svg viewBox="0 0 420 260" class="h-auto w-full" fill="none" aria-label="Pipeline de Anúncio até Caixa ROIC">
+          <svg viewBox="0 0 420 260" class="h-auto w-full" fill="none" aria-label="Pipeline de Anúncio até Laboratório Próprio">
             <path d="M210 32 V228" stroke="#27272A" stroke-width="3" />
             <path d="M210 32 V228" stroke="#0EA5E9" stroke-width="3" class="pipe-dash" />
             <rect x="34" y="12" width="352" height="38" rx="10" fill="#18181B" stroke="#0EA5E9" stroke-opacity="0.6" />
@@ -185,8 +178,8 @@
             <rect x="34" y="120" width="352" height="38" rx="10" fill="#18181B" stroke="#10B981" stroke-opacity="0.6" />
             <text x="210" y="144" text-anchor="middle" fill="#A7F3D0" font-family="JetBrains Mono" font-size="12">03 · Cadeira da Clínica (Avaliação Real)</text>
 
-            <rect x="34" y="174" width="352" height="38" rx="10" fill="#18181B" stroke="#0EA5E9" stroke-opacity="0.6" />
-            <text x="210" y="198" text-anchor="middle" fill="#E0F2FE" font-family="JetBrains Mono" font-size="12">04 · Laboratório (OS Implantes / Porcelana)</text>
+            <rect x="34" y="174" width="352" height="38" rx="10" fill="#18181B" stroke="#10B981" stroke-opacity="0.85" />
+            <text x="210" y="198" text-anchor="middle" fill="#6EE7B7" font-family="JetBrains Mono" font-size="12">04 · Nosso Laboratório (Implantes / Porcelana)</text>
 
             <rect x="34" y="224" width="352" height="32" rx="8" fill="#064E3B" stroke="#10B981" />
             <text x="210" y="245" text-anchor="middle" fill="#6EE7B7" font-family="JetBrains Mono" font-size="12" font-weight="700">05 · Caixa Auditado (ROIC &amp; Margem)</text>
@@ -199,7 +192,7 @@
     <section id="cegueira-dados" class="border-b border-white/10 bg-[#09090B] py-16 sm:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <p class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#0EA5E9]">02 · Cegueira de Dados</p>
-        <h2 class="mt-2 text-3xl font-bold text-white sm:text-5xl">Funil Tradicional (Cego) vs. Infraestrutura Rastreada.</h2>
+        <h2 class="mt-2 text-3xl font-bold text-white sm:text-5xl">Funil Tradicional (Cego) vs. Infraestrutura + Lab Próprio.</h2>
 
         <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div class="rounded-2xl border border-zinc-800 bg-[#111115] p-7">
@@ -208,24 +201,24 @@
             <ul class="mt-4 space-y-2.5 text-sm text-zinc-400">
               <li>• Planilha de cliques sem vínculo com <code class="text-zinc-200">gclid</code> / <code class="text-zinc-200">fbclid</code>.</li>
               <li>• Recepção perde tempo respondendo “qual o valor da lente?”.</li>
-              <li>• Sem retorno offline para Google Ads e Meta CAPI.</li>
+              <li>• Zero controle sobre prazo, padrão e margem da peça protética.</li>
             </ul>
           </div>
 
           <div class="bento-dark p-7 border-emerald-500/40">
-            <span class="font-mono-tech text-xs text-[#10B981]">SYNAPTICA CLINICAL FINTECH</span>
-            <h3 class="mt-2 text-2xl font-bold text-white">100% atribuída com CRM, Webhook &amp; OS</h3>
+            <span class="font-mono-tech text-xs text-[#10B981]">SYNAPTICA CLINICAL FINTECH + LAB</span>
+            <h3 class="mt-2 text-2xl font-bold text-white">100% atribuída até o nosso laboratório</h3>
             <ul class="mt-4 space-y-2.5 text-sm text-zinc-200">
               <li>• Triagem prévia separa curiosos de pacientes de protocolo/implante.</li>
               <li>• Webhook registra origem, comparecimento e fechamento.</li>
-              <li>• Integra conversão na cadeira à produção laboratorial.</li>
+              <li>• O laboratório é nosso: previsibilidade de entrega e margem real.</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. CALCULADORA INTERATIVA DE ROIC (LIGHT CLÍNICO #FAFAFA) -->
+    <!-- 3. CALCULADORA INTERATIVA DE ROIC -->
     <section id="calculadora-roic" class="bg-[#FAFAFA] py-16 text-zinc-900 sm:py-24">
       <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12">
         <div class="lg:col-span-7 rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-5 shadow-sm">
@@ -279,14 +272,14 @@
               </div>
             </div>
           </div>
-          <a href="#aplicacao-parceria" class="block w-full rounded-xl bg-[#10B981] px-5 py-3.5 text-center text-sm font-bold text-[#052E16]">
-            Aplicar para Parceria com Este Cenário
-          </a>
+          <button type="button" onclick="selecionarPacoteCompleto()" class="block w-full rounded-xl bg-[#10B981] px-5 py-3.5 text-center text-sm font-bold text-[#052E16]">
+            Fechar Pacote Completo com Este Cenário
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- 4. SXO, SEO, GEO, AEO & AIO + URLS PROGRAMÁTICAS -->
+    <!-- 4. SXO, SEO, GEO, AEO & AIO -->
     <section id="sxo-especialidades" class="border-y border-zinc-200 bg-[#FAFAFA] py-16 text-zinc-900 sm:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
@@ -305,52 +298,59 @@
           <div class="rounded-2xl border border-zinc-200 bg-white p-6">
             <span class="font-mono-tech text-xs font-bold text-sky-700">GEO + SEO LOCAL</span>
             <h3 class="mt-2 text-xl font-bold">Busca por dor e bairro</h3>
-            <p id="sxo-geo-copy" class="mt-2 text-sm text-zinc-600">“Implante dentário carga imediata perto de mim” → captura por intenção de reabilitação e direciona para triagem.</p>
+            <p id="sxo-geo-copy" class="mt-2 text-sm text-zinc-600">“Implante dentário e protocolo carga imediata” → captura por intenção de reabilitação e pré-qualifica histórico clínico.</p>
           </div>
           <div class="rounded-2xl border border-zinc-200 bg-white p-6">
             <span class="font-mono-tech text-xs font-bold text-emerald-700">AEO + AIO (AI OVERVIEWS)</span>
             <h3 class="mt-2 text-xl font-bold">Resposta estruturada &amp; JSON-LD</h3>
-            <p id="sxo-aio-copy" class="mt-2 text-sm text-zinc-600">Esquemas SoftwareApplication + FAQPage respondendo custo por paciente sentado na cadeira e rastreio offline.</p>
+            <p id="sxo-aio-copy" class="mt-2 text-sm text-zinc-600">JSON-LD SoftwareApplication + FAQPage respondendo custo por paciente sentado na cadeira e rastreio offline.</p>
           </div>
           <div class="rounded-2xl border border-zinc-200 bg-white p-6">
             <span class="font-mono-tech text-xs font-bold text-zinc-900">SXO (EXPERIÊNCIA + CONVERSÃO)</span>
             <h3 class="mt-2 text-xl font-bold">Zero atrito até o agendamento</h3>
-            <p id="sxo-ux-copy" class="mt-2 text-sm text-zinc-600">Carregamento instantâneo, filtro de perfil antes da recepção e dossiê SYN-XXXX com UTMs intactos.</p>
+            <p id="sxo-ux-copy" class="mt-2 text-sm text-zinc-600">Triagem 24h no WhatsApp + OS laboratorial própria vinculada ao gclid/fbclid.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. DO CLIQUE À PEÇA PROTÉTICA (INTEGRAÇÃO VERTICAL LABORATORIAL) -->
+    <!-- 5. DO CLIQUE À PEÇA PROTÉTICA (LABORATÓRIO PRÓPRIO) -->
     <section id="clique-peca" class="border-b border-white/10 bg-[#09090B] py-16 text-white sm:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <p class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#10B981]">05 · Integração Vertical de Produção</p>
+        <p class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#10B981]">05 · Laboratório Próprio Integrado</p>
         <h2 class="mt-2 text-3xl font-bold sm:text-5xl">Do Clique à Peça Protética.</h2>
-        <p class="mt-2 max-w-2xl text-zinc-400">O mesmo sistema que rastreia o clique no Google/Meta acompanha a triagem e dispara a OS no laboratório parceiro.</p>
+        <p class="mt-2 max-w-3xl text-zinc-400">
+          O laboratório é nosso. O mesmo ecossistema que capta, faz triagem 24h e rastreia o ROIC já executa a peça de implante, porcelana ou protocolo.
+        </p>
 
         <div class="mt-8 bento-dark p-6 sm:p-8 font-mono-tech text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
             <span class="text-[#0EA5E9]">PACIENTE #PT-904 · PROTOCOLO SUPERIOR</span>
-            <span class="rounded-full bg-emerald-950 px-3 py-1 text-[#10B981] border border-emerald-500/40">OS LAB DISPARADA</span>
+            <span class="rounded-full bg-emerald-950 px-3 py-1 text-[#10B981] border border-emerald-500/40">EXECUÇÃO LAB PRÓPRIO</span>
           </div>
           <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-5">
             <div class="rounded-xl bg-[#09090B] p-4 border border-white/10"><div class="text-zinc-400">ORIGEM</div><div class="mt-1 text-sm font-bold text-white">gclid / Meta</div></div>
             <div class="rounded-xl bg-[#09090B] p-4 border border-white/10"><div class="text-zinc-400">CPL</div><div class="mt-1 text-sm font-bold text-sky-400">R$ 42,00</div></div>
             <div class="rounded-xl bg-[#09090B] p-4 border border-white/10"><div class="text-zinc-400">AGENDAMENTO</div><div class="mt-1 text-sm font-bold text-white">Confirmado</div></div>
             <div class="rounded-xl bg-[#09090B] p-4 border border-white/10"><div class="text-zinc-400">FECHAMENTO</div><div class="mt-1 text-sm font-bold text-emerald-400">R$ 24.000</div></div>
-            <div class="rounded-xl bg-emerald-950/50 p-4 border border-emerald-500/40"><div class="text-emerald-300">LABORATÓRIO</div><div class="mt-1 text-sm font-bold text-[#10B981]">OS #LAB-318</div></div>
+            <div class="rounded-xl bg-emerald-950/50 p-4 border border-emerald-500/40"><div class="text-emerald-300">LAB SYNAPTICA</div><div class="mt-1 text-sm font-bold text-[#10B981]">OS #LAB-318</div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. APLICAÇÃO PARA PARCERIA (MULTI-ETAPAS) -->
+    <!-- 6. APLICAÇÃO PARA PARCERIA & PACOTE COMPLETO -->
     <section id="aplicacao-parceria" class="bg-[#09090B] py-16 text-white sm:py-24">
       <div class="mx-auto max-w-4xl px-4 sm:px-6">
         <div class="bento-dark p-6 sm:p-10 space-y-6">
-          <div>
-            <p class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#10B981]">06 · Aplicação para Parceria</p>
-            <h2 class="mt-2 text-3xl font-bold">Filtro de estrutura mínima para parceria &amp; lab.</h2>
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#10B981]">06 · Aplicação &amp; Pacote Completo</p>
+              <h2 class="mt-2 text-3xl font-bold">Infraestrutura + Triagem + ROIC + Lab Próprio.</h2>
+            </div>
+            <span id="badge-escopo" class="rounded-full border border-emerald-500/40 bg-emerald-950/60 px-3.5 py-1.5 font-mono-tech text-xs font-bold text-[#10B981]">
+              PACOTE COMPLETO
+            </span>
           </div>
 
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -384,7 +384,7 @@
               <button type="button" onclick="baixarArquivo('sitemap.xml','<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://spaodontologia.vercel.app/</loc></url></urlset>','application/xml;charset=utf-8')" class="rounded-lg border border-white/15 px-3 py-2 font-mono-tech text-xs text-zinc-300">sitemap.xml</button>
             </div>
             <button type="button" onclick="enviarWhatsAppOdonto()" class="rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-bold text-[#052E16]">
-              Enviar Aplicação ao WhatsApp (69) 98108-7781
+              Solicitar Pacote Completo no WhatsApp (69) 98108-7781
             </button>
           </div>
           <p id="status-odonto" class="font-mono-tech text-xs text-emerald-400" role="status"></p>
@@ -395,8 +395,8 @@
 
   <footer class="border-t border-white/10 bg-[#09090B] py-8 text-xs text-zinc-400">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
-      <span class="font-bold tracking-widest text-white uppercase">SYNAPTICA · ODONTOLOGIA</span>
-      <span class="font-mono-tech text-[#10B981]">ROIC Auditável · SXO · Parceria Laboratorial</span>
+      <span class="font-bold tracking-widest text-white uppercase">SYNAPTICA · ODONTOLOGIA &amp; LAB PRÓPRIO</span>
+      <span class="font-mono-tech text-[#10B981]">ROIC Auditável · SXO · Laboratório Próprio</span>
     </div>
   </footer>
 
@@ -406,31 +406,23 @@
       implantodontia: {
         geo: '“Implante dentário e protocolo carga imediata” → captura por dor/reabilitação e pré-qualifica histórico clínico.',
         aio: 'JSON-LD SoftwareApplication + FAQPage respondendo custo por paciente sentado na cadeira e rastreio offline.',
-        ux: 'Triagem 24h no WhatsApp + OS laboratorial vinculada ao gclid/fbclid.'
+        ux: 'Triagem 24h no WhatsApp + OS no laboratório próprio da Synaptica vinculada ao gclid/fbclid.'
       },
       lentes: {
         geo: '“Lentes de porcelana e facetas estéticas” → separa pacientes com intenção real de curiosos por preço avulso.',
         aio: 'Estrutura semântica para AI Overviews destacando planejamento digital e margem por arcada.',
-        ux: 'Pré-qualificação estética antes da cadeira com dossiê SYN-XXXX.'
+        ux: 'Pré-qualificação estética antes da cadeira com dossiê SYN-XXXX e produção no lab próprio.'
       },
       reabilitacao: {
-        geo: '“Prótese protocolo e reabilitação oral” → roteamento direto para implantodontista e laboratório parceiro.',
-        aio: 'Dados estruturados conectando conversão na cadeira à produção protética.',
-        ux: 'Histórico contínuo do clique ao fechamento e retorno.'
+        geo: '“Prótese protocolo e reabilitação oral” → roteamento direto para avaliação e execução laboratorial própria.',
+        aio: 'Dados estruturados conectando conversão na cadeira à produção protética interna.',
+        ux: 'Histórico contínuo do clique ao fechamento e entrega laboratorial.'
       }
     };
 
     let specAtiva = 'implantodontia';
+    let escopoAtivo = 'PACOTE COMPLETO (Infra + Triagem 24h + ROIC + Lab Próprio)';
     const sessaoOdonto = 'SYN-' + Math.floor(1000 + Math.random() * 9000);
-
-    function animarTickers() {
-      const roas = document.getElementById('ticker-roas');
-      const ticket = document.getElementById('ticker-ticket');
-      const attr = document.getElementById('ticker-attr');
-      if (roas) roas.textContent = '8.4x';
-      if (ticket) ticket.textContent = 'R$ 18.500';
-      if (attr) attr.textContent = '100%';
-    }
 
     function calcularRoic() {
       const verba = Number(document.getElementById('roic-verba')?.value || 12000);
@@ -461,6 +453,14 @@
       atualizarDossieOdonto();
     }
 
+    function selecionarPacoteCompleto() {
+      escopoAtivo = 'PACOTE COMPLETO (Infra + Triagem 24h + ROIC + Lab Próprio)';
+      const badge = document.getElementById('badge-escopo');
+      if (badge) badge.textContent = 'PACOTE COMPLETO ATIVO';
+      atualizarDossieOdonto();
+      document.getElementById('aplicacao-parceria')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function montarDossieOdonto() {
       const cadeiras = document.getElementById('app-cadeiras')?.value || '';
       const fat = document.getElementById('app-faturamento')?.value || '';
@@ -472,7 +472,7 @@
         `SYNAPTICA ODONTO · ${sessaoOdonto}`,
         `Clínica: ${clinica} | Cadeiras: ${cadeiras} | Faturamento: ${fat}`,
         `Trilha SXO: ${specAtiva} | Origem: ${src}/${cmp}`,
-        'Escopo: ROIC/ROAS + Triagem 24h + Parceria Laboratorial (Implantes/Porcelana/Protocolo)'
+        `Escopo: ${escopoAtivo} (Implantes/Porcelana/Protocolo)`
       ].join(' | ');
     }
 
@@ -484,7 +484,7 @@
     function enviarWhatsAppOdonto() {
       const msg = montarDossieOdonto();
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'synaptica_odonto_apply', session: sessaoOdonto, spec: specAtiva });
+      window.dataLayer.push({ event: 'synaptica_odonto_apply', session: sessaoOdonto, spec: specAtiva, scope: escopoAtivo });
       document.getElementById('status-odonto').textContent = `Dossiê ${sessaoOdonto} pronto para envio ao (69) 98108-7781.`;
       window.open(`https://wa.me/${WHATSAPP_ODONTO}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
@@ -499,7 +499,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      animarTickers();
       ['roic-verba', 'roic-ticket', 'roic-comparecimento'].forEach((id) => {
         document.getElementById(id)?.addEventListener('input', calcularRoic);
       });
