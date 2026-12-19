@@ -89,7 +89,7 @@
     }
 
     .cta-pulse {
-      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.75);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.75);
       transition: box-shadow 250ms ease;
     }
 
@@ -345,7 +345,7 @@
       </div>
     </section>
 
-    <!-- 6. APLICAÇÃO: 3 CTAs DIRETAS + ENVIO -->
+    <!-- 6. APLICAÇÃO: 3 ROTAS -> ROLA E ADAPTA O FECHAMENTO COMERCIAL -->
     <section id="aplicacao-parceria" class="bg-[#09090B] py-16 text-white sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div id="grid-modelos-cta" class="grid grid-cols-1 gap-4 md:grid-cols-3 mb-6">
@@ -355,8 +355,8 @@
               <h3 class="mt-1.5 text-lg font-bold text-white">Comprar Infraestrutura</h3>
               <p class="mt-1 text-xs text-zinc-400">Ativo próprio de captação, triagem 24h e rastreamento.</p>
             </div>
-            <button type="button" onclick="selecionarModelo('COMPRAR', true); enviarWhatsAppOdonto();" class="w-full rounded-lg bg-[#10B981] px-4 py-3 font-mono-tech text-xs font-bold text-[#052E16]">
-              WhatsApp · Comprar Infra
+            <button type="button" onclick="selecionarModelo('COMPRAR', true)" class="w-full rounded-lg bg-[#10B981] px-4 py-3 font-mono-tech text-xs font-bold text-[#052E16]">
+              Selecionar · Comprar Infra
             </button>
           </div>
 
@@ -366,8 +366,8 @@
               <h3 class="mt-1.5 text-lg font-bold text-white">Alugar Infraestrutura</h3>
               <p class="mt-1 text-xs text-zinc-400">Entrada ágil preservando caixa, com opção de compra.</p>
             </div>
-            <button type="button" onclick="selecionarModelo('ALUGAR', true); enviarWhatsAppOdonto();" class="w-full rounded-lg bg-[#0EA5E9] px-4 py-3 font-mono-tech text-xs font-bold text-slate-950">
-              WhatsApp · Alugar Infra
+            <button type="button" onclick="selecionarModelo('ALUGAR', true)" class="w-full rounded-lg bg-[#0EA5E9] px-4 py-3 font-mono-tech text-xs font-bold text-slate-950">
+              Selecionar · Alugar Infra
             </button>
           </div>
 
@@ -377,19 +377,22 @@
               <h3 class="mt-1.5 text-lg font-bold text-white">Captação, Triagem, Conversão + Lab</h3>
               <p class="mt-1 text-xs text-zinc-400">Operação completa com frente laboratorial integrada (lab próprio da Synaptica).</p>
             </div>
-            <button type="button" onclick="selecionarModelo('INFRA_LAB', true); enviarWhatsAppOdonto();" class="w-full rounded-lg bg-[#10B981] px-4 py-3 font-mono-tech text-xs font-bold text-[#052E16]">
-              WhatsApp · Infra + Parceria Lab
+            <button type="button" onclick="selecionarModelo('INFRA_LAB', true)" class="w-full rounded-lg bg-[#10B981] px-4 py-3 font-mono-tech text-xs font-bold text-[#052E16]">
+              Selecionar · Infra + Parceria Lab
             </button>
           </div>
         </div>
 
         <div id="painel-dossie-odonto" class="bento-dark p-6 sm:p-10 space-y-6">
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#10B981]">06 · Aplicação &amp; Envio</p>
-              <h2 class="mt-2 text-3xl font-bold">Configure o modelo e dispare com rastreio.</h2>
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div class="space-y-2 max-w-3xl">
+              <p class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#10B981]">06 · Fechamento Comercial Adaptado</p>
+              <h2 id="fechamento-titulo" class="text-3xl font-bold">Comprar Infraestrutura — ativo próprio de aquisição e triagem.</h2>
+              <p id="fechamento-explicacao" class="text-sm text-zinc-300 leading-relaxed">
+                Você recebe a arquitetura completa de captação, triagem 24h e rastreamento offline como ativo da clínica. Revise os dados abaixo e chame o comercial já no formato escolhido.
+              </p>
             </div>
-            <span id="badge-escopo" class="rounded-full border border-emerald-500/40 bg-emerald-950/60 px-3.5 py-1.5 font-mono-tech text-xs font-bold text-[#10B981]">
+            <span id="badge-escopo" class="shrink-0 rounded-full border border-emerald-500/40 bg-emerald-950/60 px-3.5 py-1.5 font-mono-tech text-xs font-bold text-[#10B981]">
               COMPRAR INFRAESTRUTURA
             </span>
           </div>
@@ -424,8 +427,8 @@
               <button type="button" onclick="baixarArquivo('robots.txt','User-agent: *\nAllow: /\n\nSitemap: https://spaodontologia.vercel.app/sitemap.xml\n','text/plain;charset=utf-8')" class="rounded-lg border border-white/15 px-3 py-2 font-mono-tech text-xs text-zinc-300">robots.txt</button>
               <button type="button" onclick="baixarArquivo('sitemap.xml','<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://spaodontologia.vercel.app/</loc></url></urlset>','application/xml;charset=utf-8')" class="rounded-lg border border-white/15 px-3 py-2 font-mono-tech text-xs text-zinc-300">sitemap.xml</button>
             </div>
-            <button type="button" onclick="enviarWhatsAppOdonto()" class="rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-bold text-[#052E16]">
-              Enviar para o WhatsApp (69) 98108-7781
+            <button id="btn-cta-comercial" type="button" onclick="enviarWhatsAppOdonto()" class="rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-bold text-[#052E16]">
+              Chamar no Comercial · Comprar Infra (69) 98108-7781
             </button>
           </div>
           <p id="status-odonto" class="font-mono-tech text-xs text-emerald-400" role="status"></p>
@@ -444,9 +447,24 @@
   <script>
     const WHATSAPP_ODONTO = '5569981087781';
     const MODELOS = {
-      COMPRAR: 'COMPRAR INFRAESTRUTURA',
-      ALUGAR: 'ALUGAR INFRAESTRUTURA',
-      INFRA_LAB: 'INFRAESTRUTURA DE CAPTAÇÃO, TRIAGEM, CONVERSÃO + PARCERIA LABORATÓRIO'
+      COMPRAR: {
+        badge: 'COMPRAR INFRAESTRUTURA',
+        titulo: 'Comprar Infraestrutura — ativo próprio de aquisição e triagem.',
+        explicacao: 'Você assume a arquitetura completa de captação, triagem 24h e rastreamento offline como ativo da clínica. Revise os dados abaixo e chame o comercial já no formato Compra.',
+        cta: 'Chamar no Comercial · Comprar Infra (69) 98108-7781'
+      },
+      ALUGAR: {
+        badge: 'ALUGAR INFRAESTRUTURA',
+        titulo: 'Alugar Infraestrutura — entrada ágil preservando caixa.',
+        explicacao: 'Você ativa o funil rastreado, triagem 24h e leitura de ROIC em regime de locação, com opção de migrar para compra depois. Revise os dados e chame o comercial no formato Aluguel.',
+        cta: 'Chamar no Comercial · Alugar Infra (69) 98108-7781'
+      },
+      INFRA_LAB: {
+        badge: 'INFRA + PARCERIA LAB',
+        titulo: 'Captação, Triagem, Conversão + Parceria Laboratorial.',
+        explicacao: 'Operação ponta a ponta unindo aquisição rastreada, triagem 24h e conversão na cadeira à frente laboratorial (com laboratório próprio da Synaptica disponível). Revise os dados e chame o comercial.',
+        cta: 'Chamar no Comercial · Infra + Parceria Lab (69) 98108-7781'
+      }
     };
     const SPEC_COPY = {
       implantodontia: {
@@ -523,7 +541,7 @@
 
       const status = document.getElementById('status-odonto');
       if (status) {
-        status.textContent = `Cenário ROIC aplicado (Lucro est. R$ ${cenarioAplicado.lucro.toLocaleString('pt-BR')} · ${cenarioAplicado.casos} casos/mês). Clique na CTA desejada.`;
+        status.textContent = `Cenário ROIC aplicado (Lucro est. R$ ${cenarioAplicado.lucro.toLocaleString('pt-BR')} · ${cenarioAplicado.casos} casos/mês). Escolha o modelo para adaptar o fechamento.`;
       }
     }
 
@@ -538,24 +556,41 @@
     }
 
     function selecionarModelo(key, shouldScroll) {
-      if (!MODELOS[key]) return;
+      const cfg = MODELOS[key];
+      if (!cfg) return;
       modeloAtivo = key;
+
       Object.keys(MODELOS).forEach((k) => {
         document.getElementById('card-' + k)?.classList.toggle('is-selected', k === key);
       });
+
       const badge = document.getElementById('badge-escopo');
-      if (badge) badge.textContent = MODELOS[key];
+      const titulo = document.getElementById('fechamento-titulo');
+      const explicacao = document.getElementById('fechamento-explicacao');
+      const ctaBtn = document.getElementById('btn-cta-comercial');
+      const painel = document.getElementById('painel-dossie-odonto');
+
+      if (badge) badge.textContent = cfg.badge;
+      if (titulo) titulo.textContent = cfg.titulo;
+      if (explicacao) explicacao.textContent = cfg.explicacao;
+      if (ctaBtn) ctaBtn.textContent = cfg.cta;
+
       atualizarDossieOdonto();
 
       const status = document.getElementById('status-odonto');
-      if (status) status.textContent = `Modelo selecionado: ${MODELOS[key]} (${sessaoOdonto}).`;
+      if (status) status.textContent = `Fechamento adaptado para: ${cfg.badge} (${sessaoOdonto}).`;
 
       if (shouldScroll) {
         rolarParaAlvo('painel-dossie-odonto', 'start');
+        if (painel) {
+          painel.classList.add('cta-pulse');
+          setTimeout(() => painel.classList.remove('cta-pulse'), 1100);
+        }
       }
     }
 
     function montarDossieOdonto() {
+      const cfg = MODELOS[modeloAtivo] || MODELOS.COMPRAR;
       const cadeiras = document.getElementById('app-cadeiras')?.value || '';
       const fat = document.getElementById('app-faturamento')?.value || '';
       const clinica = document.getElementById('app-clinica')?.value.trim() || 'Não informada';
@@ -564,7 +599,7 @@
       const cmp = p.get('utm_campaign') || 'spa_odontologia';
       return [
         `SYNAPTICA ODONTO · ${sessaoOdonto}`,
-        `Modelo: ${MODELOS[modeloAtivo]}`,
+        `Modelo: ${cfg.badge}`,
         `Clínica: ${clinica} | Cadeiras: ${cadeiras} | Faturamento: ${fat}`,
         `Cenário ROIC: Verba R$ ${cenarioAplicado.verba} | Ticket R$ ${cenarioAplicado.ticket} | Lucro est. R$ ${cenarioAplicado.lucro}`,
         `Trilha SXO: ${specAtiva} | Origem: ${src}/${cmp}`
@@ -577,11 +612,12 @@
     }
 
     function enviarWhatsAppOdonto() {
+      const cfg = MODELOS[modeloAtivo] || MODELOS.COMPRAR;
       const msg = montarDossieOdonto();
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: 'synaptica_odonto_apply', session: sessaoOdonto, spec: specAtiva, model: modeloAtivo });
       const status = document.getElementById('status-odonto');
-      if (status) status.textContent = `Dossiê ${sessaoOdonto} (${MODELOS[modeloAtivo]}) disparado para o WhatsApp (69) 98108-7781.`;
+      if (status) status.textContent = `Dossiê ${sessaoOdonto} (${cfg.badge}) disparado para o WhatsApp (69) 98108-7781.`;
       window.open(`https://wa.me/${WHATSAPP_ODONTO}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
@@ -602,7 +638,7 @@
         });
       });
       calcularRoic();
-      atualizarDossieOdonto();
+      selecionarModelo('COMPRAR', false);
     });
   </script>
 </body>
