@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="google-site-verification" content="xhsSU5zTKd5OWUNaeJceHwuq9DgNn9M2KD2dTlWXsYc" />
   <meta name="msvalidate.01" content="D3BD7BB3B5CD2D6AA0FE6123436020D7" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>SYNAPTICA // ODONTOLOGIA — Comprar, Alugar ou Infra + Parceria Lab</title>
   <meta name="description" content="Infraestrutura Clinical Fintech da Synaptica para clínicas odontológicas: comprar, alugar ou infraestrutura de captação, triagem, conversão + parceria laboratorial (implantes, protocolos e porcelanas)." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -66,11 +67,19 @@
     section[id], div[id] { scroll-margin-top: 86px; }
     .font-mono-tech { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
+    #docProgress {
+      transform-origin: left;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
     .bento-dark {
       background: var(--surface-dark);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 16px;
+      transition: border-color 220ms ease, transform 220ms ease;
     }
+    .bento-dark:hover { border-color: rgba(16, 185, 129, 0.35); }
 
     .pipe-dash {
       stroke-dasharray: 8 10;
@@ -95,12 +104,16 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .pipe-dash { animation: none !important; }
+      .pipe-dash, .bento-dark, .cta-pulse { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 
 <body class="antialiased selection:bg-[#10B981] selection:text-[#052E16]">
+  <div class="fixed top-0 left-0 right-0 z-50 h-[2px] bg-white/10">
+    <div id="docProgress" class="h-full w-full bg-[#10B981]"></div>
+  </div>
+
   <!-- HEADER CLINICAL FINTECH -->
   <header id="site-header" class="sticky top-0 z-40 border-b border-white/10 bg-[#09090B]/92 backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
@@ -171,7 +184,7 @@
         <div class="lg:col-span-5 bento-dark p-6 space-y-4">
           <div class="flex items-center justify-between font-mono-tech text-xs">
             <span class="text-[#0EA5E9]">PIPELINE_VIVO // GCLID &amp; FBCLID</span>
-            <span class="text-[#10B981]">RASTREADO</span>
+            <span class="text-[#10B981]" id="hero-session-odonto">SYN-0000</span>
           </div>
           <svg viewBox="0 0 420 260" class="h-auto w-full" fill="none" aria-label="Pipeline de Anúncio até Caixa ROIC">
             <path d="M210 32 V228" stroke="#27272A" stroke-width="3" />
@@ -295,9 +308,9 @@
             <h2 class="mt-2 text-3xl font-bold text-zinc-950 sm:text-5xl">Como o paciente pesquisa e como a infra capta.</h2>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" data-spec="implantodontia" onclick="selecionarEspecialidade('implantodontia')" class="chip-clin is-active rounded-full border border-zinc-300 bg-white px-4 py-2 font-mono-tech text-xs font-bold text-zinc-900">/infraestrutura/implantodontia-e-protocolo</button>
-            <button type="button" data-spec="lentes" onclick="selecionarEspecialidade('lentes')" class="chip-clin rounded-full border border-zinc-300 bg-white px-4 py-2 font-mono-tech text-xs font-bold text-zinc-900">/infraestrutura/lentes-de-porcelana-e-estetica</button>
-            <button type="button" data-spec="reabilitacao" onclick="selecionarEspecialidade('reabilitacao')" class="chip-clin rounded-full border border-zinc-300 bg-white px-4 py-2 font-mono-tech text-xs font-bold text-zinc-900">/infraestrutura/reabilitacao-e-proteses</button>
+            <button type="button" data-spec="implantodontia" aria-pressed="true" onclick="selecionarEspecialidade('implantodontia')" class="chip-clin is-active rounded-full border border-zinc-300 bg-white px-4 py-2 font-mono-tech text-xs font-bold text-zinc-900">/infraestrutura/implantodontia-e-protocolo</button>
+            <button type="button" data-spec="lentes" aria-pressed="false" onclick="selecionarEspecialidade('lentes')" class="chip-clin rounded-full border border-zinc-300 bg-white px-4 py-2 font-mono-tech text-xs font-bold text-zinc-900">/infraestrutura/lentes-de-porcelana-e-estetica</button>
+            <button type="button" data-spec="reabilitacao" aria-pressed="false" onclick="selecionarEspecialidade('reabilitacao')" class="chip-clin rounded-full border border-zinc-300 bg-white px-4 py-2 font-mono-tech text-xs font-bold text-zinc-900">/infraestrutura/reabilitacao-e-proteses</button>
           </div>
         </div>
 
@@ -425,6 +438,8 @@
 
           <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="copiarDossieOdonto()" class="rounded-lg border border-white/15 px-3 py-2 font-mono-tech text-xs text-zinc-200 hover:border-emerald-500/50">Copiar Dossiê</button>
+              <button type="button" onclick="copiarJsonOdonto()" class="rounded-lg border border-white/15 px-3 py-2 font-mono-tech text-xs text-emerald-300 hover:border-emerald-500/50">Copiar JSON</button>
               <button type="button" onclick="baixarArquivo('robots.txt','User-agent: *\nAllow: /\n\nSitemap: https://spaodontologia.vercel.app/sitemap.xml\n','text/plain;charset=utf-8')" class="rounded-lg border border-white/15 px-3 py-2 font-mono-tech text-xs text-zinc-300">robots.txt</button>
               <button type="button" onclick="baixarArquivo('sitemap.xml','<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://spaodontologia.vercel.app/</loc></url></urlset>','application/xml;charset=utf-8')" class="rounded-lg border border-white/15 px-3 py-2 font-mono-tech text-xs text-zinc-300">sitemap.xml</button>
             </div>
@@ -432,7 +447,7 @@
               Chamar no Comercial · Comprar Infra (69) 98108-7781
             </button>
           </div>
-          <p id="status-odonto" class="font-mono-tech text-xs text-emerald-400" role="status"></p>
+          <p id="status-odonto" class="font-mono-tech text-xs text-emerald-400" role="status" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -488,7 +503,31 @@
     let specAtiva = 'implantodontia';
     let modeloAtivo = 'COMPRAR';
     let cenarioAplicado = { verba: 12000, ticket: 18500, comparecimento: 68, lucro: 0, roicPct: 0, casos: 0 };
-    const sessaoOdonto = 'SYN-' + Math.floor(1000 + Math.random() * 9000);
+
+    function readStore(k) { try { return sessionStorage.getItem(k) || localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+    function writeStore(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} try { localStorage.setItem(k, v); } catch (e) {} }
+
+    function genSynOdonto() {
+      const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let s = '';
+      for (let i = 0; i < 4; i++) s += c[Math.floor(Math.random() * c.length)];
+      return 'SYN-' + s;
+    }
+
+    const sessaoOdonto = readStore('syn_odonto_sess') || genSynOdonto();
+    writeStore('syn_odonto_sess', sessaoOdonto);
+
+    const urlParams = new URLSearchParams(window.location.search || '');
+    const attribOdonto = {
+      utm_source: (urlParams.get('utm_source') || '').trim() || readStore('syn_odonto_src') || 'direto',
+      utm_campaign: (urlParams.get('utm_campaign') || '').trim() || readStore('syn_odonto_cmp') || 'spa_odontologia',
+      gclid: (urlParams.get('gclid') || '').trim() || readStore('syn_odonto_gclid') || '',
+      fbclid: (urlParams.get('fbclid') || '').trim() || readStore('syn_odonto_fbclid') || ''
+    };
+    writeStore('syn_odonto_src', attribOdonto.utm_source);
+    writeStore('syn_odonto_cmp', attribOdonto.utm_campaign);
+    if (attribOdonto.gclid) writeStore('syn_odonto_gclid', attribOdonto.gclid);
+    if (attribOdonto.fbclid) writeStore('syn_odonto_fbclid', attribOdonto.fbclid);
 
     function rolarParaAlvo(elementId, blockMode = 'start') {
       const el = document.getElementById(elementId);
@@ -499,8 +538,9 @@
       const targetY = blockMode === 'center'
         ? window.scrollY + rect.top - Math.max(offset, (window.innerHeight - rect.height) / 2)
         : window.scrollY + rect.top - offset;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+      window.scrollTo({ top: Math.max(0, targetY), behavior: reduced ? 'auto' : 'smooth' });
       setTimeout(() => {
         if (Math.abs(window.scrollY - Math.max(0, targetY)) > 160) {
           window.scrollTo(0, Math.max(0, targetY));
@@ -548,7 +588,11 @@
 
     function selecionarEspecialidade(key) {
       specAtiva = key;
-      document.querySelectorAll('.chip-clin').forEach((b) => b.classList.toggle('is-active', b.dataset.spec === key));
+      document.querySelectorAll('.chip-clin').forEach((b) => {
+        const active = b.dataset.spec === key;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
       const c = SPEC_COPY[key] || SPEC_COPY.implantodontia;
       document.getElementById('sxo-geo-copy').textContent = c.geo;
       document.getElementById('sxo-aio-copy').textContent = c.aio;
@@ -598,21 +642,58 @@
       const cadeiras = document.getElementById('app-cadeiras')?.value || '';
       const fat = document.getElementById('app-faturamento')?.value || '';
       const clinica = document.getElementById('app-clinica')?.value.trim() || 'Não informada';
-      const p = new URLSearchParams(window.location.search);
-      const src = p.get('utm_source') || 'direto';
-      const cmp = p.get('utm_campaign') || 'spa_odontologia';
+      const ids = [attribOdonto.gclid && 'gclid', attribOdonto.fbclid && 'fbclid'].filter(Boolean).join('+') || 'sem_click_id';
       return [
         `SYNAPTICA ODONTO · ${sessaoOdonto}`,
         `Modelo: ${cfg.badge}`,
         `Clínica: ${clinica} | Cadeiras: ${cadeiras} | Faturamento: ${fat}`,
         `Cenário ROIC: Verba R$ ${cenarioAplicado.verba} | Ticket R$ ${cenarioAplicado.ticket} | Lucro est. R$ ${cenarioAplicado.lucro}`,
-        `Trilha SXO: ${specAtiva} | Origem: ${src}/${cmp}`
+        `Trilha SXO: ${specAtiva} | Origem: ${attribOdonto.utm_source}/${attribOdonto.utm_campaign} (${ids})`
       ].join(' | ');
     }
 
     function atualizarDossieOdonto() {
       const ta = document.getElementById('dossie-odonto');
       if (ta) ta.value = montarDossieOdonto();
+    }
+
+    function writeClipboard(text, okMsg) {
+      const status = document.getElementById('status-odonto');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (status) status.textContent = okMsg;
+        }).catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function fallbackCopy(text, okMsg) {
+      const ta = document.getElementById('dossie-odonto');
+      const prev = ta ? ta.value : '';
+      if (ta) { ta.value = text; ta.select(); }
+      try { document.execCommand('copy'); } catch (e) {}
+      if (ta) ta.value = prev;
+      const status = document.getElementById('status-odonto');
+      if (status) status.textContent = okMsg;
+    }
+
+    function copiarDossieOdonto() {
+      writeClipboard(montarDossieOdonto(), `Dossiê ${sessaoOdonto} copiado.`);
+    }
+
+    function copiarJsonOdonto() {
+      const snap = {
+        session: sessaoOdonto,
+        model: modeloAtivo,
+        spec: specAtiva,
+        clinica: document.getElementById('app-clinica')?.value.trim() || '',
+        cadeiras: document.getElementById('app-cadeiras')?.value || '',
+        faturamento: document.getElementById('app-faturamento')?.value || '',
+        cenario: cenarioAplicado,
+        attribution: attribOdonto
+      };
+      writeClipboard(JSON.stringify(snap, null, 2), `JSON ${sessaoOdonto} copiado.`);
     }
 
     function enviarWhatsAppOdonto() {
@@ -637,7 +718,21 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
+    let scrollRaf = 0;
+    window.addEventListener('scroll', () => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        const bar = document.getElementById('docProgress');
+        if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
+      });
+    }, { passive: true });
+
     document.addEventListener('DOMContentLoaded', () => {
+      const heroSess = document.getElementById('hero-session-odonto');
+      if (heroSess) heroSess.textContent = sessaoOdonto;
       ['roic-verba', 'roic-ticket', 'roic-comparecimento'].forEach((id) => {
         document.getElementById(id)?.addEventListener('input', () => {
           calcularRoic();
@@ -646,6 +741,7 @@
       });
       calcularRoic();
       selecionarModelo('COMPRAR', false);
+      window.SynapticaOdonto = { sessao: sessaoOdonto, attrib: attribOdonto, montarDossieOdonto };
     });
   </script>
 </body>
