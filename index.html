@@ -103,8 +103,21 @@
       transition: box-shadow 250ms ease;
     }
 
+    @keyframes subtleTrafficPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.28), 0 8px 20px -10px rgba(16, 185, 129, 0.45);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0), 0 10px 24px -10px rgba(16, 185, 129, 0.6);
+      }
+    }
+
+    .btn-trafego-anchor {
+      animation: subtleTrafficPulse 3.2s ease-in-out infinite;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .pipe-dash, .bento-dark, .cta-pulse { animation: none !important; transition: none !important; }
+      .pipe-dash, .bento-dark, .cta-pulse, .btn-trafego-anchor { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
@@ -159,10 +172,21 @@
             Infraestrutura <strong class="text-white">Clinical Fintech</strong> com SXO, SEO, GEO, AEO e AIO. Escolha <strong class="text-white">comprar</strong>, <strong class="text-white">alugar</strong> ou fechar a <strong class="text-white">infraestrutura de captação, triagem, conversão + parceria laboratorial</strong> (com laboratório próprio da Synaptica integrado quando fizer sentido).
           </p>
 
-          <div class="flex flex-wrap gap-3">
-            <button type="button" onclick="selecionarModelo('COMPRAR', true)" class="rounded-lg bg-[#10B981] px-5 py-3.5 text-sm font-bold text-[#052E16]">Comprar Infraestrutura</button>
-            <button type="button" onclick="selecionarModelo('ALUGAR', true)" class="rounded-lg border border-sky-500/40 bg-sky-950/30 px-5 py-3.5 text-sm font-semibold text-sky-300">Alugar Infraestrutura</button>
-            <button type="button" onclick="selecionarModelo('INFRA_LAB', true)" class="rounded-lg border border-emerald-500/50 bg-emerald-950/40 px-5 py-3.5 text-sm font-semibold text-emerald-200">Infra + Parceria Lab</button>
+          <!-- CLUSTER DE BOTÕES: ÂNCORA PRINCIPAL (TRÁFEGO PAGO) + 3 ROTAS -->
+          <div class="relative pt-1">
+            <div class="flex flex-wrap items-start gap-3">
+              <button
+                type="button"
+                onclick="selecionarModelo('TRAFEGO_PAGO', true)"
+                class="btn-trafego-anchor relative z-10 -mt-1 inline-flex items-center gap-2 rounded-lg border border-emerald-300/70 bg-[#10B981] px-5 py-3.5 text-sm font-bold text-[#052E16]"
+              >
+                <span class="h-2 w-2 rounded-full bg-[#052E16]"></span>
+                <span>Tráfego Pago</span>
+              </button>
+              <button type="button" onclick="selecionarModelo('COMPRAR', true)" class="rounded-lg bg-emerald-500/90 px-5 py-3.5 text-sm font-bold text-[#052E16]">Comprar Infraestrutura</button>
+              <button type="button" onclick="selecionarModelo('ALUGAR', true)" class="rounded-lg border border-sky-500/40 bg-sky-950/30 px-5 py-3.5 text-sm font-semibold text-sky-300">Alugar Infraestrutura</button>
+              <button type="button" onclick="selecionarModelo('INFRA_LAB', true)" class="rounded-lg border border-emerald-500/50 bg-emerald-950/40 px-5 py-3.5 text-sm font-semibold text-emerald-200">Infra + Parceria Lab</button>
+            </div>
           </div>
 
           <div class="grid grid-cols-3 gap-3 pt-2 font-mono-tech">
@@ -456,13 +480,19 @@
   <footer class="border-t border-white/10 bg-[#09090B] py-8 text-xs text-zinc-400">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
       <span class="font-bold tracking-widest text-white uppercase">SYNAPTICA · ODONTOLOGIA</span>
-      <span class="font-mono-tech text-[#10B981]">Comprar · Alugar · Infra + Parceria Lab</span>
+      <span class="font-mono-tech text-[#10B981]">Tráfego Pago · Comprar · Alugar · Infra + Parceria Lab</span>
     </div>
   </footer>
 
   <script>
     const WHATSAPP_ODONTO = '5569981087781';
     const MODELOS = {
+      TRAFEGO_PAGO: {
+        badge: 'TRÁFEGO PAGO RASTREADO',
+        titulo: 'Tráfego Pago — estrutura da casa pronta para captar e atribuir.',
+        explicacao: 'Ativação de mídia paga (Google/Meta) sobre base rastreada com UTMs, click IDs e triagem 24h para evitar escala em leads sem margem. Revise os dados e chame o comercial.',
+        cta: 'Chamar no Comercial · Tráfego Pago (69) 98108-7781'
+      },
       COMPRAR: {
         badge: 'COMPRAR INFRAESTRUTURA',
         titulo: 'Comprar Infraestrutura — ativo próprio de aquisição e triagem.',
@@ -605,7 +635,7 @@
       if (!cfg) return;
       modeloAtivo = key;
 
-      Object.keys(MODELOS).forEach((k) => {
+      ['COMPRAR', 'ALUGAR', 'INFRA_LAB'].forEach((k) => {
         document.getElementById('card-' + k)?.classList.toggle('is-selected', k === key);
       });
 
