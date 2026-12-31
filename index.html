@@ -105,15 +105,17 @@
 
     @keyframes subtleTrafficPulse {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.28), 0 8px 20px -10px rgba(16, 185, 129, 0.45);
+        transform: translateY(0) scale(1);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.36), 0 8px 20px -10px rgba(16, 185, 129, 0.5);
       }
       50% {
-        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0), 0 10px 24px -10px rgba(16, 185, 129, 0.6);
+        transform: translateY(-1px) scale(1.02);
+        box-shadow: 0 0 0 8px rgba(16, 185, 129, 0), 0 12px 26px -10px rgba(16, 185, 129, 0.7);
       }
     }
 
     .btn-trafego-anchor {
-      animation: subtleTrafficPulse 3.2s ease-in-out infinite;
+      animation: subtleTrafficPulse 2.6s ease-in-out infinite;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -464,12 +466,19 @@
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="copiarDossieOdonto()" class="rounded-lg border border-white/15 px-3 py-2 font-mono-tech text-xs text-zinc-200 hover:border-emerald-500/50">Copiar Dossiê</button>
               <button type="button" onclick="copiarJsonOdonto()" class="rounded-lg border border-white/15 px-3 py-2 font-mono-tech text-xs text-emerald-300 hover:border-emerald-500/50">Copiar JSON</button>
-              <button type="button" onclick="baixarArquivo('robots.txt','User-agent: *\nAllow: /\n\nSitemap: https://spaodontologia.vercel.app/sitemap.xml\n','text/plain;charset=utf-8')" class="rounded-lg border border-white/15 px-3 py-2 font-mono-tech text-xs text-zinc-300">robots.txt</button>
-              <button type="button" onclick="baixarArquivo('sitemap.xml','<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://spaodontologia.vercel.app/</loc></url></urlset>','application/xml;charset=utf-8')" class="rounded-lg border border-white/15 px-3 py-2 font-mono-tech text-xs text-zinc-300">sitemap.xml</button>
+              <button type="button" onclick="baixarRobotsOdonto()" class="rounded-lg border border-white/15 px-3 py-2 font-mono-tech text-xs text-zinc-300">robots.txt</button>
+              <button type="button" onclick="baixarSitemapOdonto()" class="rounded-lg border border-white/15 px-3 py-2 font-mono-tech text-xs text-zinc-300">sitemap.xml</button>
             </div>
-            <button id="btn-cta-comercial" type="button" onclick="enviarWhatsAppOdonto()" class="rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-bold text-[#052E16]">
-              Chamar no Comercial · Comprar Infra (69) 98108-7781
-            </button>
+
+            <!-- FINAL: BOTÃO BASE (SEM TRÁFEGO PAGO) + BOTÃO PULSANTE TRÁFEGO PAGO -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="btn-cta-comercial" type="button" onclick="enviarWhatsAppOdonto(false)" class="rounded-xl bg-[#10B981] px-5 py-3.5 text-sm font-bold text-[#052E16]">
+                Chamar no Comercial · Comprar Infra (69) 98108-7781
+              </button>
+              <button id="btn-cta-trafego-pago" type="button" onclick="enviarWhatsAppOdonto(true)" class="btn-trafego-anchor rounded-xl border border-emerald-300/70 bg-emerald-950/90 px-5 py-3.5 text-sm font-bold text-emerald-200 hover:bg-[#10B981] hover:text-[#052E16]">
+                Tráfego Pago
+              </button>
+            </div>
           </div>
           <p id="status-odonto" class="font-mono-tech text-xs text-emerald-400" role="status" aria-live="polite"></p>
         </div>
@@ -532,6 +541,7 @@
 
     let specAtiva = 'implantodontia';
     let modeloAtivo = 'COMPRAR';
+    let incluirTrafegoPago = false;
     let cenarioAplicado = { verba: 12000, ticket: 18500, comparecimento: 68, lucro: 0, roicPct: 0, casos: 0 };
 
     function readStore(k) { try { return sessionStorage.getItem(k) || localStorage.getItem(k) || ''; } catch (e) { return ''; } }
@@ -633,10 +643,17 @@
     function selecionarModelo(key, shouldScroll) {
       const cfg = MODELOS[key];
       if (!cfg) return;
-      modeloAtivo = key;
+      if (key === 'TRAFEGO_PAGO') {
+        incluirTrafegoPago = true;
+      } else {
+        modeloAtivo = key;
+      }
+
+      const baseCfg = MODELOS[modeloAtivo] || MODELOS.COMPRAR;
+      const activeCfg = key === 'TRAFEGO_PAGO' ? cfg : baseCfg;
 
       ['COMPRAR', 'ALUGAR', 'INFRA_LAB'].forEach((k) => {
-        document.getElementById('card-' + k)?.classList.toggle('is-selected', k === key);
+        document.getElementById('card-' + k)?.classList.toggle('is-selected', k === modeloAtivo);
       });
 
       const badge = document.getElementById('badge-escopo');
@@ -645,16 +662,20 @@
       const ctaBtn = document.getElementById('btn-cta-comercial');
       const painel = document.getElementById('painel-dossie-odonto');
 
-      if (painel) painel.dataset.modelo = key;
-      if (badge) badge.textContent = cfg.badge;
-      if (titulo) titulo.textContent = cfg.titulo;
-      if (explicacao) explicacao.textContent = cfg.explicacao;
-      if (ctaBtn) ctaBtn.textContent = cfg.cta;
+      if (painel) painel.dataset.modelo = modeloAtivo;
+      if (badge) badge.textContent = incluirTrafegoPago ? `${baseCfg.badge} + TRÁFEGO PAGO` : baseCfg.badge;
+      if (titulo) titulo.textContent = activeCfg.titulo;
+      if (explicacao) explicacao.textContent = activeCfg.explicacao;
+      if (ctaBtn) ctaBtn.textContent = baseCfg.cta;
 
       atualizarDossieOdonto();
 
       const status = document.getElementById('status-odonto');
-      if (status) status.textContent = `Fechamento adaptado para: ${cfg.badge} (${sessaoOdonto}).`;
+      if (status) {
+        status.textContent = incluirTrafegoPago
+          ? `Fechamento: ${baseCfg.badge} + Tráfego Pago marcado (${sessaoOdonto}).`
+          : `Fechamento adaptado para: ${baseCfg.badge} (${sessaoOdonto}).`;
+      }
 
       if (shouldScroll) {
         rolarParaAlvo('painel-dossie-odonto', 'start');
@@ -665,7 +686,7 @@
       }
     }
 
-    function montarDossieOdonto() {
+    function montarDossieOdonto(forceTrafficFlag) {
       const painel = document.getElementById('painel-dossie-odonto');
       const chaveModelo = painel?.dataset.modelo || modeloAtivo;
       const cfg = MODELOS[chaveModelo] || MODELOS.COMPRAR;
@@ -673,9 +694,11 @@
       const fat = document.getElementById('app-faturamento')?.value || '';
       const clinica = document.getElementById('app-clinica')?.value.trim() || 'Não informada';
       const ids = [attribOdonto.gclid && 'gclid', attribOdonto.fbclid && 'fbclid'].filter(Boolean).join('+') || 'sem_click_id';
+      const withTraffic = Boolean(forceTrafficFlag || incluirTrafegoPago);
       return [
         `SYNAPTICA ODONTO · ${sessaoOdonto}`,
         `Modelo: ${cfg.badge}`,
+        `Tráfego Pago: ${withTraffic ? 'Incluir na conversa' : 'Avaliar na conversa com o agente'}`,
         `Clínica: ${clinica} | Cadeiras: ${cadeiras} | Faturamento: ${fat}`,
         `Cenário ROIC: Verba R$ ${cenarioAplicado.verba} | Ticket R$ ${cenarioAplicado.ticket} | Lucro est. R$ ${cenarioAplicado.lucro}`,
         `Trilha SXO: ${specAtiva} | Origem: ${attribOdonto.utm_source}/${attribOdonto.utm_campaign} (${ids})`
@@ -684,7 +707,7 @@
 
     function atualizarDossieOdonto() {
       const ta = document.getElementById('dossie-odonto');
-      if (ta) ta.value = montarDossieOdonto();
+      if (ta) ta.value = montarDossieOdonto(incluirTrafegoPago);
     }
 
     function writeClipboard(text, okMsg) {
@@ -709,13 +732,14 @@
     }
 
     function copiarDossieOdonto() {
-      writeClipboard(montarDossieOdonto(), `Dossiê ${sessaoOdonto} copiado.`);
+      writeClipboard(montarDossieOdonto(incluirTrafegoPago), `Dossiê ${sessaoOdonto} copiado.`);
     }
 
     function copiarJsonOdonto() {
       const snap = {
         session: sessaoOdonto,
         model: modeloAtivo,
+        trafego_pago_solicitado: incluirTrafegoPago,
         spec: specAtiva,
         clinica: document.getElementById('app-clinica')?.value.trim() || '',
         cadeiras: document.getElementById('app-cadeiras')?.value || '',
@@ -726,16 +750,27 @@
       writeClipboard(JSON.stringify(snap, null, 2), `JSON ${sessaoOdonto} copiado.`);
     }
 
-    function enviarWhatsAppOdonto() {
+    function enviarWhatsAppOdonto(withTraffic) {
+      if (withTraffic) incluirTrafegoPago = true;
       atualizarDossieOdonto();
       const painel = document.getElementById('painel-dossie-odonto');
       const chaveModelo = painel?.dataset.modelo || modeloAtivo;
       const cfg = MODELOS[chaveModelo] || MODELOS.COMPRAR;
-      const msg = montarDossieOdonto();
+      const msg = montarDossieOdonto(withTraffic);
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'synaptica_odonto_apply', session: sessaoOdonto, spec: specAtiva, model: chaveModelo });
+      window.dataLayer.push({
+        event: 'synaptica_odonto_apply',
+        session: sessaoOdonto,
+        spec: specAtiva,
+        model: chaveModelo,
+        trafego_pago: Boolean(withTraffic || incluirTrafegoPago)
+      });
       const status = document.getElementById('status-odonto');
-      if (status) status.textContent = `Dossiê ${sessaoOdonto} (${cfg.badge}) disparado para o WhatsApp (69) 98108-7781.`;
+      if (status) {
+        status.textContent = withTraffic
+          ? `Dossiê ${sessaoOdonto} (${cfg.badge} + Tráfego Pago) disparado para o WhatsApp (69) 98108-7781.`
+          : `Dossiê ${sessaoOdonto} (${cfg.badge}) disparado para o WhatsApp (69) 98108-7781.`;
+      }
       window.open(`https://wa.me/${WHATSAPP_ODONTO}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
@@ -746,6 +781,15 @@
       a.href = url; a.download = nome;
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function baixarRobotsOdonto() {
+      baixarArquivo('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: https://spaodontologia.vercel.app/sitemap.xml\n', 'text/plain;charset=utf-8');
+    }
+
+    function baixarSitemapOdonto() {
+      const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://spaodontologia.vercel.app/</loc></url></urlset>';
+      baixarArquivo('sitemap.xml', xml, 'application/xml;charset=utf-8');
     }
 
     let scrollRaf = 0;
