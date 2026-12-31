@@ -285,7 +285,7 @@
                 <span>Ticket Médio (Porcelana / Implante / Protocolo)</span>
                 <span id="roic-ticket-lbl" class="tabular-nums text-emerald-700">R$ 18.500</span>
               </label>
-              <input id="roic-ticket" type="range" min="4000" max="60000" step="500" value="18500" class="mt-2 w-full accent-[#10B981]" />
+              <input id="roic-ticket" type="range" min="2000" max="60000" step="500" value="18500" class="mt-2 w-full accent-[#10B981]" />
             </div>
 
             <div>
@@ -590,10 +590,12 @@
 
     function calcularRoic() {
       const verba = Number(document.getElementById('roic-verba')?.value || 12000);
-      const ticket = Number(document.getElementById('roic-ticket')?.value || 18500);
+      const ticket = Math.max(2000, Number(document.getElementById('roic-ticket')?.value || 18500));
       const comp = Number(document.getElementById('roic-comparecimento')?.value || 68);
 
-      const casos = Math.max(1, Math.round((verba / 2400) * (comp / 68)));
+      const baseCasos = (verba / 2400) * (comp / 68);
+      const pisoCasosParaTicket = (verba * 1.65) / Math.max(2000, ticket * 0.78);
+      const casos = Math.max(1, Math.round(Math.max(baseCasos, pisoCasosParaTicket)));
       const receita = casos * ticket;
       const labCusto = receita * 0.22;
       const lucro = Math.round(receita - verba - labCusto);
