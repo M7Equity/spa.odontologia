@@ -216,7 +216,7 @@
         <a href="#cegueira-dados" class="hover:text-white">Atribuição</a>
         <a href="#calculadora-roic" class="hover:text-emerald-400">ROIC</a>
         <a href="#sxo-especialidades" class="hover:text-sky-400">SXO / GEO / AIO</a>
-        <a href="#triagem-cro-ro" class="hover:text-emerald-400">Triagem &amp; CRO-RO</a>
+        <a href="#diagnostico-forms-odonto" class="hover:text-emerald-400">Diagnóstico Forms</a>
         <a href="#faq-quem-somos" class="hover:text-emerald-400">FAQ</a>
         <a href="#clique-peca" class="hover:text-emerald-400">Clique → Lab</a>
       </nav>
@@ -259,6 +259,9 @@
                 <span class="h-2 w-2 rounded-full bg-[#052E16]"></span>
                 <span>Tráfego Pago</span>
               </button>
+              <a href="#diagnostico-forms-odonto" class="cta-gleam inline-flex items-center rounded-lg border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white">
+                Abrir Diagnóstico Forms
+              </a>
               <button type="button" onclick="selecionarModelo('COMPRAR', true)" class="cta-gleam rounded-lg bg-emerald-500/90 px-5 py-3.5 text-sm font-bold text-[#052E16]">Comprar Infraestrutura</button>
               <button type="button" onclick="selecionarModelo('ALUGAR', true)" class="cta-gleam rounded-lg border border-sky-500/40 bg-sky-950/30 px-5 py-3.5 text-sm font-semibold text-sky-300">Alugar Infraestrutura</button>
               <button type="button" onclick="selecionarModelo('INFRA_LAB', true)" class="cta-gleam rounded-lg border border-emerald-500/50 bg-emerald-950/40 px-5 py-3.5 text-sm font-semibold text-emerald-200">Infra + Parceria Lab</button>
@@ -434,44 +437,32 @@
       </div>
     </section>
 
-    <!-- 4B. TRIAGEM DE TICKET ALTO & CONFORMIDADE CRO-RO (VISÃO AIO DIRETA) -->
-    <section id="triagem-cro-ro" class="reveal-telemetry border-b border-zinc-200 bg-[#F4F4F5] py-16 text-zinc-900 sm:py-20">
+    <!-- 4B. DIAGNÓSTICO FORMS (IA MACHINE / GOOGLE FORMS EMBUTIDO) -->
+    <section id="diagnostico-forms-odonto" class="reveal-telemetry border-b border-white/10 bg-[#09090B] py-16 text-white sm:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <div class="rounded-3xl border border-zinc-300 bg-white p-6 sm:p-10 shadow-sm space-y-6">
-          <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div class="bento-dark p-6 sm:p-10 space-y-6 border-emerald-500/35">
+          <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end border-b border-white/10 pb-5">
             <div class="space-y-2 max-w-3xl">
-              <p class="font-mono-tech text-xs font-bold uppercase tracking-widest text-emerald-700">04B · Critério de Mesa · Ticket Alto</p>
-              <h2 class="text-2xl font-bold text-zinc-950 sm:text-4xl">O que exigir na triagem antes de mandar lead para a recepção.</h2>
+              <p class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#10B981]">04B · Diagnóstico IA Machine · UTM: forms_odspa</p>
+              <h2 class="text-2xl font-bold text-white sm:text-4xl">Qualificação da clínica para tráfego pago estruturado e parceria lab.</h2>
+              <p class="text-sm text-zinc-300">
+                Preencha o formulário abaixo para travar procedimento-motor, capacidade de cadeiras, verba de mídia e atribuição <code class="text-emerald-300">utm_campaign=forms_odspa</code> antes da conversa no WhatsApp.
+              </p>
             </div>
-            <span class="shrink-0 rounded-full border border-emerald-600/30 bg-emerald-50 px-3.5 py-1.5 font-mono-tech text-xs font-bold text-emerald-800">
-              PADRÃO IMPLANTE · PROTOCOLO · PRÓTESE
+            <span id="badge-utm-odspa" class="shrink-0 rounded-full border border-emerald-500/40 bg-emerald-950/60 px-3.5 py-1.5 font-mono-tech text-xs font-bold text-[#10B981]">
+              UTM: forms_odspa
             </span>
           </div>
 
-          <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
-            <article class="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 space-y-2.5">
-              <span class="font-mono-tech text-xs font-bold uppercase text-sky-700">1. Rastreamento ponta a ponta</span>
-              <h3 class="text-lg font-bold text-zinc-950">Origem ligada ao CRM e ao fechamento</h3>
-              <p class="text-sm leading-relaxed text-zinc-700">
-                Pixel/Conversions API, UTM, cliques em WhatsApp e ligação integrados ao CRM. Sem isso, a clínica mistura curioso de tabela com paciente de implante, protocolo ou prótese.
-              </p>
-            </article>
-
-            <article class="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 space-y-2.5">
-              <span class="font-mono-tech text-xs font-bold uppercase text-emerald-700">2. Qualificação e SLA de resposta</span>
-              <h3 class="text-lg font-bold text-zinc-950">Filtro antes da recepção, retorno curto</h3>
-              <p class="text-sm leading-relaxed text-zinc-700">
-                Critério objetivo de triagem (procedimento, urgência, janela de avaliação) antes de passar para a recepção e SLA curto de retorno — lead frio de ticket alto esfria em minutos.
-              </p>
-            </article>
-
-            <article class="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 space-y-2.5">
-              <span class="font-mono-tech text-xs font-bold uppercase text-zinc-900">3. Conformidade CRO-RO</span>
-              <h3 class="text-lg font-bold text-zinc-950">Peça limpa, sem promessa fora da regra</h3>
-              <p class="text-sm leading-relaxed text-zinc-700">
-                Criativos e páginas alinhados às normas do CRO-RO: identificação do responsável técnico, zero promessa de resultado clínico e sem antes/depois fora do enquadramento ético.
-              </p>
-            </article>
+          <div class="overflow-hidden rounded-2xl border border-white/10 bg-[#111115]">
+            <iframe
+              id="iframe-forms-odspa"
+              src="https://docs.google.com/forms/d/e/1FAIpQLSdnSn8DCsGxtyfFCGYFm6J3zodO9lNtjHUkjPL002OLGSl6mQ/viewform?embedded=true&utm_source=spa_odontologia&utm_medium=embed&utm_campaign=forms_odspa"
+              class="w-full min-h-[680px] border-0"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="Formulário de Diagnóstico SPA.ODONTO"
+            >Carregando…</iframe>
           </div>
         </div>
       </div>
@@ -651,7 +642,6 @@
               <button type="button" onclick="baixarSitemapOdonto()" class="rounded-lg border border-white/15 px-3 py-2 font-mono-tech text-xs text-zinc-300">sitemap.xml</button>
             </div>
 
-            <!-- FINAL: BOTÃO BASE (SEM TRÁFEGO PAGO) + BOTÃO PULSANTE TRÁFEGO PAGO -->
             <div class="flex flex-wrap items-center gap-2.5">
               <button id="btn-cta-comercial" type="button" onclick="enviarWhatsAppOdonto(false)" class="cta-gleam rounded-xl bg-[#10B981] px-5 py-3.5 text-sm font-bold text-[#052E16]">
                 Chamar no Comercial · Comprar Infra (69) 98108-7781
@@ -676,6 +666,7 @@
 
   <script>
     const WHATSAPP_ODONTO = '5569981087781';
+    const UTM_FORMS_ODSPA = 'forms_odspa';
     const MODELOS = {
       TRAFEGO_PAGO: {
         badge: 'TRÁFEGO PAGO RASTREADO',
@@ -741,7 +732,7 @@
     const urlParams = new URLSearchParams(window.location.search || '');
     const attribOdonto = {
       utm_source: (urlParams.get('utm_source') || '').trim() || readStore('syn_odonto_src') || 'direto',
-      utm_campaign: (urlParams.get('utm_campaign') || '').trim() || readStore('syn_odonto_cmp') || 'spa_odontologia',
+      utm_campaign: (urlParams.get('utm_campaign') || '').trim() || UTM_FORMS_ODSPA,
       gclid: (urlParams.get('gclid') || '').trim() || readStore('syn_odonto_gclid') || '',
       fbclid: (urlParams.get('fbclid') || '').trim() || readStore('syn_odonto_fbclid') || ''
     };
@@ -749,6 +740,22 @@
     writeStore('syn_odonto_cmp', attribOdonto.utm_campaign);
     if (attribOdonto.gclid) writeStore('syn_odonto_gclid', attribOdonto.gclid);
     if (attribOdonto.fbclid) writeStore('syn_odonto_fbclid', attribOdonto.fbclid);
+
+    function syncFormsIframeUtm() {
+      const iframe = document.getElementById('iframe-forms-odspa');
+      if (!iframe) return;
+      const base = 'https://docs.google.com/forms/d/e/1FAIpQLSdnSn8DCsGxtyfFCGYFm6J3zodO9lNtjHUkjPL002OLGSl6mQ/viewform';
+      const qs = new URLSearchParams({
+        embedded: 'true',
+        utm_source: attribOdonto.utm_source,
+        utm_medium: 'embed',
+        utm_campaign: UTM_FORMS_ODSPA,
+        utm_content: sessaoOdonto
+      });
+      iframe.src = `${base}?${qs.toString()}`;
+      const badge = document.getElementById('badge-utm-odspa');
+      if (badge) badge.textContent = `UTM: ${UTM_FORMS_ODSPA} · ${sessaoOdonto}`;
+    }
 
     function rolarParaAlvo(elementId, blockMode = 'start') {
       const el = document.getElementById(elementId);
@@ -884,7 +891,7 @@
         `Tráfego Pago: ${withTraffic ? 'Incluir na conversa' : 'Avaliar na conversa com o agente'}`,
         `Clínica: ${clinica} | Cadeiras: ${cadeiras} | Faturamento: ${fat}`,
         `Cenário ROIC: Verba R$ ${cenarioAplicado.verba} | Ticket R$ ${cenarioAplicado.ticket} | Lucro est. R$ ${cenarioAplicado.lucro}`,
-        `Trilha SXO: ${specAtiva} | Origem: ${attribOdonto.utm_source}/${attribOdonto.utm_campaign} (${ids})`
+        `Trilha SXO: ${specAtiva} | Origem: ${attribOdonto.utm_source}/${UTM_FORMS_ODSPA} (${ids})`
       ].join(' | ');
     }
 
@@ -928,7 +935,7 @@
         cadeiras: document.getElementById('app-cadeiras')?.value || '',
         faturamento: document.getElementById('app-faturamento')?.value || '',
         cenario: cenarioAplicado,
-        attribution: attribOdonto
+        attribution: Object.assign({}, attribOdonto, { utm_campaign: UTM_FORMS_ODSPA })
       };
       writeClipboard(JSON.stringify(snap, null, 2), `JSON ${sessaoOdonto} copiado.`);
     }
@@ -946,6 +953,7 @@
         session: sessaoOdonto,
         spec: specAtiva,
         model: chaveModelo,
+        utm_campaign: UTM_FORMS_ODSPA,
         trafego_pago: Boolean(withTraffic || incluirTrafegoPago)
       });
       const status = document.getElementById('status-odonto');
@@ -998,6 +1006,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       const heroSess = document.getElementById('hero-session-odonto');
       if (heroSess) heroSess.textContent = sessaoOdonto;
+      syncFormsIframeUtm();
       document.querySelectorAll('.reveal-telemetry').forEach((el) => revealObserver.observe(el));
       ['roic-verba', 'roic-ticket', 'roic-comparecimento'].forEach((id) => {
         document.getElementById(id)?.addEventListener('input', () => {
