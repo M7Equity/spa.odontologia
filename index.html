@@ -42,6 +42,19 @@
           "addressCountry": "BR"
         },
         "areaServed": ["Porto Velho", "Rondônia", "Brasil"]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "O que exigir na triagem de clínicas odontológicas para ticket alto?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Exija rastreamento ponta a ponta (Pixel/Conversions API, UTM, cliques em WhatsApp e ligação integrados ao CRM), critério de triagem com SLA curto antes da recepção e conformidade com as normas do CRO-RO (responsável técnico identificado, sem promessa de resultado ou antes/depois fora da regra)."
+            }
+          }
+        ]
       }
     ]
   }
@@ -61,6 +74,7 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #09090B;
       color: #F4F4F5;
+      overflow-x: clip;
     }
 
     main { overflow-x: clip; }
@@ -77,9 +91,32 @@
       background: var(--surface-dark);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 16px;
-      transition: border-color 220ms ease, transform 220ms ease;
+      transition: border-color 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .bento-dark:hover { border-color: rgba(16, 185, 129, 0.35); }
+    .bento-dark:hover {
+      border-color: rgba(16, 185, 129, 0.42);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -24px rgba(16, 185, 129, 0.35);
+    }
+
+    .cta-gleam {
+      position: relative;
+      overflow: hidden;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cta-gleam::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-22deg);
+      transition: left 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cta-gleam:hover::after { left: 150%; }
+    .cta-gleam:hover { transform: translateY(-1px); }
 
     .pipe-dash {
       stroke-dasharray: 8 10;
@@ -99,8 +136,18 @@
     }
 
     .cta-pulse {
-      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.75);
-      transition: box-shadow 250ms ease;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.78), 0 22px 44px -18px rgba(16, 185, 129, 0.45);
+      transition: box-shadow 280ms ease;
+    }
+
+    .reveal-telemetry {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 580ms cubic-bezier(0.22, 1, 0.36, 1), transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-telemetry.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     @keyframes subtleTrafficPulse {
@@ -119,7 +166,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .pipe-dash, .bento-dark, .cta-pulse, .btn-trafego-anchor { animation: none !important; transition: none !important; }
+      .pipe-dash, .bento-dark, .cta-pulse, .btn-trafego-anchor, .cta-gleam { animation: none !important; transition: none !important; }
+      .reveal-telemetry { opacity: 1; transform: none; transition: none; }
     }
   </style>
 </head>
@@ -132,8 +180,8 @@
   <!-- HEADER CLINICAL FINTECH -->
   <header id="site-header" class="sticky top-0 z-40 border-b border-white/10 bg-[#09090B]/92 backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-      <a href="#topo" class="flex items-center gap-3">
-        <span class="h-2.5 w-2.5 rounded-full bg-[#10B981]"></span>
+      <a href="#topo" class="flex min-w-0 items-center gap-3">
+        <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#10B981]"></span>
         <span class="text-sm font-bold tracking-[0.24em] text-white uppercase">SYNAPTICA</span>
         <span class="hidden sm:inline-block border-l border-white/15 pl-3 font-mono-tech text-xs text-sky-400">
           ODONTOLOGIA · CLINICAL FINTECH
@@ -144,13 +192,14 @@
         <a href="#cegueira-dados" class="hover:text-white">Atribuição</a>
         <a href="#calculadora-roic" class="hover:text-emerald-400">ROIC</a>
         <a href="#sxo-especialidades" class="hover:text-sky-400">SXO / GEO / AIO</a>
+        <a href="#triagem-cro-ro" class="hover:text-emerald-400">Triagem &amp; CRO-RO</a>
         <a href="#clique-peca" class="hover:text-emerald-400">Clique → Lab</a>
       </nav>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="selecionarModelo('COMPRAR', true)" class="rounded-lg bg-[#10B981] px-3 py-2 text-xs font-semibold text-[#052E16]">Comprar</button>
-        <button type="button" onclick="selecionarModelo('ALUGAR', true)" class="rounded-lg border border-sky-500/40 bg-sky-950/40 px-3 py-2 text-xs font-semibold text-sky-300">Alugar</button>
-        <button type="button" onclick="selecionarModelo('INFRA_LAB', true)" class="rounded-lg border border-emerald-500/40 bg-emerald-950/40 px-3 py-2 text-xs font-semibold text-emerald-300">Infra + Parceria Lab</button>
+        <button type="button" onclick="selecionarModelo('COMPRAR', true)" class="cta-gleam rounded-lg bg-[#10B981] px-3 py-2 text-xs font-semibold text-[#052E16]">Comprar</button>
+        <button type="button" onclick="selecionarModelo('ALUGAR', true)" class="cta-gleam rounded-lg border border-sky-500/40 bg-sky-950/40 px-3 py-2 text-xs font-semibold text-sky-300">Alugar</button>
+        <button type="button" onclick="selecionarModelo('INFRA_LAB', true)" class="cta-gleam rounded-lg border border-emerald-500/40 bg-emerald-950/40 px-3 py-2 text-xs font-semibold text-emerald-300">Infra + Parceria Lab</button>
       </div>
     </div>
   </header>
@@ -185,9 +234,9 @@
                 <span class="h-2 w-2 rounded-full bg-[#052E16]"></span>
                 <span>Tráfego Pago</span>
               </button>
-              <button type="button" onclick="selecionarModelo('COMPRAR', true)" class="rounded-lg bg-emerald-500/90 px-5 py-3.5 text-sm font-bold text-[#052E16]">Comprar Infraestrutura</button>
-              <button type="button" onclick="selecionarModelo('ALUGAR', true)" class="rounded-lg border border-sky-500/40 bg-sky-950/30 px-5 py-3.5 text-sm font-semibold text-sky-300">Alugar Infraestrutura</button>
-              <button type="button" onclick="selecionarModelo('INFRA_LAB', true)" class="rounded-lg border border-emerald-500/50 bg-emerald-950/40 px-5 py-3.5 text-sm font-semibold text-emerald-200">Infra + Parceria Lab</button>
+              <button type="button" onclick="selecionarModelo('COMPRAR', true)" class="cta-gleam rounded-lg bg-emerald-500/90 px-5 py-3.5 text-sm font-bold text-[#052E16]">Comprar Infraestrutura</button>
+              <button type="button" onclick="selecionarModelo('ALUGAR', true)" class="cta-gleam rounded-lg border border-sky-500/40 bg-sky-950/30 px-5 py-3.5 text-sm font-semibold text-sky-300">Alugar Infraestrutura</button>
+              <button type="button" onclick="selecionarModelo('INFRA_LAB', true)" class="cta-gleam rounded-lg border border-emerald-500/50 bg-emerald-950/40 px-5 py-3.5 text-sm font-semibold text-emerald-200">Infra + Parceria Lab</button>
             </div>
           </div>
 
@@ -235,7 +284,7 @@
     </section>
 
     <!-- 2. PROBLEMA DA CEGUEIRA DE DADOS -->
-    <section id="cegueira-dados" class="border-b border-white/10 bg-[#09090B] py-16 sm:py-24">
+    <section id="cegueira-dados" class="reveal-telemetry border-b border-white/10 bg-[#09090B] py-16 sm:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <p class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#0EA5E9]">02 · Cegueira de Dados</p>
         <h2 class="mt-2 text-3xl font-bold text-white sm:text-5xl">Funil Tradicional (Cego) vs. Infraestrutura Rastreada.</h2>
@@ -265,7 +314,7 @@
     </section>
 
     <!-- 3. CALCULADORA INTERATIVA DE ROIC -->
-    <section id="calculadora-roic" class="bg-[#FAFAFA] py-16 text-zinc-900 sm:py-24">
+    <section id="calculadora-roic" class="reveal-telemetry bg-[#FAFAFA] py-16 text-zinc-900 sm:py-24">
       <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12">
         <div class="lg:col-span-7 rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-5 shadow-sm">
           <p class="font-mono-tech text-xs font-bold uppercase tracking-widest text-emerald-700">03 · Calculadora Interativa de ROIC</p>
@@ -318,7 +367,7 @@
               </div>
             </div>
           </div>
-          <button type="button" onclick="aplicarCenarioERolarCtas()" class="block w-full rounded-xl bg-[#10B981] px-5 py-3.5 text-center text-sm font-bold text-[#052E16]">
+          <button type="button" onclick="aplicarCenarioERolarCtas()" class="cta-gleam block w-full rounded-xl bg-[#10B981] px-5 py-3.5 text-center text-sm font-bold text-[#052E16]">
             Aplicar o Cenário
           </button>
         </div>
@@ -326,7 +375,7 @@
     </section>
 
     <!-- 4. SXO, SEO, GEO, AEO & AIO -->
-    <section id="sxo-especialidades" class="border-y border-zinc-200 bg-[#FAFAFA] py-16 text-zinc-900 sm:py-24">
+    <section id="sxo-especialidades" class="reveal-telemetry border-y border-zinc-200 bg-[#FAFAFA] py-16 text-zinc-900 sm:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
@@ -341,17 +390,17 @@
         </div>
 
         <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-          <div class="rounded-2xl border border-zinc-200 bg-white p-6">
+          <div class="rounded-2xl border border-zinc-200 bg-white p-6 transition hover:border-sky-400">
             <span class="font-mono-tech text-xs font-bold text-sky-700">GEO + SEO LOCAL</span>
             <h3 class="mt-2 text-xl font-bold">Busca por dor e bairro</h3>
             <p id="sxo-geo-copy" class="mt-2 text-sm text-zinc-600">“Implante dentário e protocolo carga imediata” → captura por dor/reabilitação e pré-qualifica histórico clínico.</p>
           </div>
-          <div class="rounded-2xl border border-zinc-200 bg-white p-6">
+          <div class="rounded-2xl border border-zinc-200 bg-white p-6 transition hover:border-emerald-500">
             <span class="font-mono-tech text-xs font-bold text-emerald-700">AEO + AIO (AI OVERVIEWS)</span>
             <h3 class="mt-2 text-xl font-bold">Resposta estruturada &amp; JSON-LD</h3>
             <p id="sxo-aio-copy" class="mt-2 text-sm text-zinc-600">JSON-LD SoftwareApplication + FAQPage respondendo custo por paciente sentado na cadeira e rastreio offline.</p>
           </div>
-          <div class="rounded-2xl border border-zinc-200 bg-white p-6">
+          <div class="rounded-2xl border border-zinc-200 bg-white p-6 transition hover:border-zinc-900">
             <span class="font-mono-tech text-xs font-bold text-zinc-900">SXO (EXPERIÊNCIA + CONVERSÃO)</span>
             <h3 class="mt-2 text-xl font-bold">Zero atrito até o agendamento</h3>
             <p id="sxo-ux-copy" class="mt-2 text-sm text-zinc-600">Triagem 24h no WhatsApp + OS vinculada ao gclid/fbclid.</p>
@@ -360,8 +409,51 @@
       </div>
     </section>
 
+    <!-- 4B. TRIAGEM DE TICKET ALTO & CONFORMIDADE CRO-RO (VISÃO AIO DIRETA) -->
+    <section id="triagem-cro-ro" class="reveal-telemetry border-b border-zinc-200 bg-[#F4F4F5] py-16 text-zinc-900 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="rounded-3xl border border-zinc-300 bg-white p-6 sm:p-10 shadow-sm space-y-6">
+          <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div class="space-y-2 max-w-3xl">
+              <p class="font-mono-tech text-xs font-bold uppercase tracking-widest text-emerald-700">04B · Critério de Mesa · Ticket Alto</p>
+              <h2 class="text-2xl font-bold text-zinc-950 sm:text-4xl">O que exigir na triagem antes de mandar lead para a recepção.</h2>
+            </div>
+            <span class="shrink-0 rounded-full border border-emerald-600/30 bg-emerald-50 px-3.5 py-1.5 font-mono-tech text-xs font-bold text-emerald-800">
+              PADRÃO IMPLANTE · PROTOCOLO · PRÓTESE
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <article class="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 space-y-2.5">
+              <span class="font-mono-tech text-xs font-bold uppercase text-sky-700">1. Rastreamento ponta a ponta</span>
+              <h3 class="text-lg font-bold text-zinc-950">Origem ligada ao CRM e ao fechamento</h3>
+              <p class="text-sm leading-relaxed text-zinc-700">
+                Pixel/Conversions API, UTM, cliques em WhatsApp e ligação integrados ao CRM. Sem isso, a clínica mistura curioso de tabela com paciente de implante, protocolo ou prótese.
+              </p>
+            </article>
+
+            <article class="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 space-y-2.5">
+              <span class="font-mono-tech text-xs font-bold uppercase text-emerald-700">2. Qualificação e SLA de resposta</span>
+              <h3 class="text-lg font-bold text-zinc-950">Filtro antes da recepção, retorno curto</h3>
+              <p class="text-sm leading-relaxed text-zinc-700">
+                Critério objetivo de triagem (procedimento, urgência, janela de avaliação) antes de passar para a recepção e SLA curto de retorno — lead frio de ticket alto esfria em minutos.
+              </p>
+            </article>
+
+            <article class="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 space-y-2.5">
+              <span class="font-mono-tech text-xs font-bold uppercase text-zinc-900">3. Conformidade CRO-RO</span>
+              <h3 class="text-lg font-bold text-zinc-950">Peça limpa, sem promessa fora da regra</h3>
+              <p class="text-sm leading-relaxed text-zinc-700">
+                Criativos e páginas alinhados às normas do CRO-RO: identificação do responsável técnico, zero promessa de resultado clínico e sem antes/depois fora do enquadramento ético.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 5. DO CLIQUE À PEÇA PROTÉTICA -->
-    <section id="clique-peca" class="border-b border-white/10 bg-[#09090B] py-16 text-white sm:py-24">
+    <section id="clique-peca" class="reveal-telemetry border-b border-white/10 bg-[#09090B] py-16 text-white sm:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <p class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#10B981]">05 · Integração Vertical</p>
         <h2 class="mt-2 text-3xl font-bold sm:text-5xl">Do Clique à Peça Protética.</h2>
@@ -386,7 +478,7 @@
     </section>
 
     <!-- 6. APLICAÇÃO: 3 ROTAS -> ROLA E ADAPTA O FECHAMENTO COMERCIAL -->
-    <section id="aplicacao-parceria" class="bg-[#09090B] py-16 text-white sm:py-24">
+    <section id="aplicacao-parceria" class="reveal-telemetry bg-[#09090B] py-16 text-white sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div id="grid-modelos-cta" class="grid grid-cols-1 gap-4 md:grid-cols-3 mb-6">
           <div id="card-COMPRAR" class="mode-card is-selected bento-dark p-5 flex flex-col justify-between gap-4">
@@ -395,7 +487,7 @@
               <h3 class="mt-1.5 text-lg font-bold text-white">Comprar Infraestrutura</h3>
               <p class="mt-1 text-xs text-zinc-400">Ativo próprio de captação, triagem 24h e rastreamento.</p>
             </div>
-            <button type="button" onclick="selecionarModelo('COMPRAR', true)" class="w-full rounded-lg bg-[#10B981] px-4 py-3 font-mono-tech text-xs font-bold text-[#052E16]">
+            <button type="button" onclick="selecionarModelo('COMPRAR', true)" class="cta-gleam w-full rounded-lg bg-[#10B981] px-4 py-3 font-mono-tech text-xs font-bold text-[#052E16]">
               Selecionar · Comprar Infra
             </button>
           </div>
@@ -406,7 +498,7 @@
               <h3 class="mt-1.5 text-lg font-bold text-white">Alugar Infraestrutura</h3>
               <p class="mt-1 text-xs text-zinc-400">Entrada ágil preservando caixa, com opção de compra.</p>
             </div>
-            <button type="button" onclick="selecionarModelo('ALUGAR', true)" class="w-full rounded-lg bg-[#0EA5E9] px-4 py-3 font-mono-tech text-xs font-bold text-slate-950">
+            <button type="button" onclick="selecionarModelo('ALUGAR', true)" class="cta-gleam w-full rounded-lg bg-[#0EA5E9] px-4 py-3 font-mono-tech text-xs font-bold text-slate-950">
               Selecionar · Alugar Infra
             </button>
           </div>
@@ -417,7 +509,7 @@
               <h3 class="mt-1.5 text-lg font-bold text-white">Captação, Triagem, Conversão + Lab</h3>
               <p class="mt-1 text-xs text-zinc-400">Operação completa com frente laboratorial integrada (lab próprio da Synaptica).</p>
             </div>
-            <button type="button" onclick="selecionarModelo('INFRA_LAB', true)" class="w-full rounded-lg bg-[#10B981] px-4 py-3 font-mono-tech text-xs font-bold text-[#052E16]">
+            <button type="button" onclick="selecionarModelo('INFRA_LAB', true)" class="cta-gleam w-full rounded-lg bg-[#10B981] px-4 py-3 font-mono-tech text-xs font-bold text-[#052E16]">
               Selecionar · Infra + Parceria Lab
             </button>
           </div>
@@ -472,7 +564,7 @@
 
             <!-- FINAL: BOTÃO BASE (SEM TRÁFEGO PAGO) + BOTÃO PULSANTE TRÁFEGO PAGO -->
             <div class="flex flex-wrap items-center gap-2.5">
-              <button id="btn-cta-comercial" type="button" onclick="enviarWhatsAppOdonto(false)" class="rounded-xl bg-[#10B981] px-5 py-3.5 text-sm font-bold text-[#052E16]">
+              <button id="btn-cta-comercial" type="button" onclick="enviarWhatsAppOdonto(false)" class="cta-gleam rounded-xl bg-[#10B981] px-5 py-3.5 text-sm font-bold text-[#052E16]">
                 Chamar no Comercial · Comprar Infra (69) 98108-7781
               </button>
               <button id="btn-cta-trafego-pago" type="button" onclick="enviarWhatsAppOdonto(true)" class="btn-trafego-anchor rounded-xl border border-emerald-300/70 bg-emerald-950/90 px-5 py-3.5 text-sm font-bold text-emerald-200 hover:bg-[#10B981] hover:text-[#052E16]">
@@ -806,9 +898,18 @@
       });
     }, { passive: true });
 
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.14 });
+
     document.addEventListener('DOMContentLoaded', () => {
       const heroSess = document.getElementById('hero-session-odonto');
       if (heroSess) heroSess.textContent = sessaoOdonto;
+      document.querySelectorAll('.reveal-telemetry').forEach((el) => revealObserver.observe(el));
       ['roic-verba', 'roic-ticket', 'roic-comparecimento'].forEach((id) => {
         document.getElementById(id)?.addEventListener('input', () => {
           calcularRoic();
