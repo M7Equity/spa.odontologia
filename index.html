@@ -6,11 +6,26 @@
   <meta name="google-site-verification" content="xhsSU5zTKd5OWUNaeJceHwuq9DgNn9M2KD2dTlWXsYc" />
   <meta name="msvalidate.01" content="D3BD7BB3B5CD2D6AA0FE6123436020D7" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>SYNAPTICA // ODONTOLOGIA — Comprar, Alugar ou Infra + Parceria Lab</title>
-  <meta name="description" content="Infraestrutura Clinical Fintech da Synaptica para clínicas odontológicas: comprar, alugar ou infraestrutura de captação, triagem, conversão + parceria laboratorial (implantes, protocolos e porcelanas)." />
+  <title>SYNAPTICA // ODONTOLOGIA — Comprar, Alugar ou Infra + Lab</title>
+  <meta name="description" content="Synaptica Odontologia: tráfego pago, triagem 24h, ROIC e parceria lab para clínicas (implantes, protocolos e porcelanas) — compra ou aluguel." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="theme-color" content="#09090B" />
   <link rel="canonical" href="https://spaodontologia.vercel.app/" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spaodontologia.vercel.app/sitemap.xml" />
+  <link rel="alternate" type="text/plain" href="https://spaodontologia.vercel.app/llms.txt" title="LLM Context" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Synaptica · SPA Odonto" />
+  <meta property="og:url" content="https://spaodontologia.vercel.app/" />
+  <meta property="og:title" content="SYNAPTICA // ODONTOLOGIA — Comprar, Alugar ou Infra + Lab" />
+  <meta property="og:description" content="Infraestrutura Clinical Fintech com rastreamento offline, ROIC, triagem 24h e parceria laboratorial para clínicas odontológicas." />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="SYNAPTICA // ODONTOLOGIA — Comprar, Alugar ou Infra + Lab" />
+  <meta name="twitter:description" content="Tráfego pago rastreado, triagem 24h, calculadora de ROIC e parceria lab para clínicas odontológicas." />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -660,7 +675,12 @@
   <footer class="border-t border-white/10 bg-[#09090B] py-8 text-xs text-zinc-400">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
       <span class="font-bold tracking-widest text-white uppercase">SYNAPTICA · ODONTOLOGIA</span>
-      <span class="font-mono-tech text-[#10B981]">Tráfego Pago · Comprar · Alugar · Infra + Parceria Lab</span>
+      <div class="flex flex-wrap items-center gap-4 font-mono-tech">
+        <a href="https://spaodontologia.vercel.app/robots.txt" class="text-zinc-300 hover:underline">robots.txt</a>
+        <a href="https://spaodontologia.vercel.app/sitemap.xml" class="text-zinc-300 hover:underline">sitemap.xml</a>
+        <a href="https://spaodontologia.vercel.app/llms.txt" class="text-zinc-300 hover:underline">llms.txt</a>
+        <span class="text-[#10B981]">Tráfego Pago · Comprar · Alugar · Infra + Parceria Lab</span>
+      </div>
     </div>
   </footer>
 
@@ -975,11 +995,42 @@
     }
 
     function baixarRobotsOdonto() {
-      baixarArquivo('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: https://spaodontologia.vercel.app/sitemap.xml\n', 'text/plain;charset=utf-8');
+      const content = [
+        'User-agent: *',
+        'Allow: /',
+        '',
+        'Disallow: /*?utm_',
+        'Disallow: /*&utm_',
+        'Disallow: /*?gclid=',
+        'Disallow: /*?fbclid=',
+        '',
+        'User-agent: Googlebot',
+        'Allow: /',
+        '',
+        'User-agent: Bingbot',
+        'Allow: /',
+        '',
+        'User-agent: OAI-SearchBot',
+        'Allow: /',
+        '',
+        'User-agent: ChatGPT-User',
+        'Allow: /',
+        '',
+        'User-agent: PerplexityBot',
+        'Allow: /',
+        '',
+        'User-agent: ClaudeBot',
+        'Allow: /',
+        '',
+        'Sitemap: https://spaodontologia.vercel.app/sitemap.xml',
+        ''
+      ].join('\n');
+      baixarArquivo('robots.txt', content, 'text/plain;charset=utf-8');
     }
 
     function baixarSitemapOdonto() {
-      const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://spaodontologia.vercel.app/</loc></url></urlset>';
+      const today = new Date().toISOString().slice(0, 10);
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://spaodontologia.vercel.app/</loc><lastmod>${today}</lastmod></url>\n</urlset>`;
       baixarArquivo('sitemap.xml', xml, 'application/xml;charset=utf-8');
     }
 
