@@ -1,0 +1,20 @@
+# SYNAPTICA · SPA Odonto — Clinical Fintech & Parceria Lab
+
+> Infraestrutura da Synaptica para clínicas odontológicas: tráfego pago rastreado com separação entre fee e verba de mídia, triagem 24h, simulação de ROIC, conformidade CFO/CRO-RO e parceria laboratorial.
+
+- **Ecossistema:** Synaptica
+- **URL oficial:** https://spaodontologia.vercel.app/
+- **Sitemap:** https://spaodontologia.vercel.app/sitemap.xml
+- **Robots:** https://spaodontologia.vercel.app/robots.txt
+- **WhatsApp comercial:** +55 69 98108-7781
+- **Atuação:** Porto Velho, Rondônia e Brasil
+
+## Modelos de contratação
+- **Comprar Infraestrutura:** ativo próprio de captação, triagem 24h e rastreamento offline.
+- **Alugar Infraestrutura:** entrada ágil preservando caixa, com opção de migrar para compra.
+- **Infra + Parceria Lab:** captação, triagem, conversão e integração com produção laboratorial (incluindo laboratório próprio da Synaptica).
+
+## Regra de operação e rastreio
+- Separação entre fee de gestão e verba de Google/Meta Ads.
+- Preservação de UTMs, `gclid`, `fbclid`, sessão `SYN-XXXX` e diagnóstico `utm_campaign=forms_odspa`.
+- Diretrizes alinhadas à Resolução CFO 196/2019 e ao CRO-RO, sem isca de preço ou promessa de resultado.
